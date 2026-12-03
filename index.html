@@ -134,7 +134,7 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
     params: () => ({...params}),
     setParams: (p) => { params = {...params, ...p}; schedule(); },
     resetParams: () => { params = {...DEF}; schedule(); },
-    setLink: (id) => { try { history.replaceState(null, '', '#' + id); } catch (e) {} },
+    setLink: (id) => { try { if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch (e) {} },
     refresh: () => {},
     _set: (id, rows, status) => { DATA[id] = rows; STATUS[id] = status; },
     _schedule: schedule
@@ -1046,6 +1046,7 @@ dash.draw('tb_est', (tb) => {
   });
   const h = (location.hash || '').replace('#', '');
   if (ids.includes(h)) show(h, false);
+  if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
   let antes = null;
   window.addEventListener('beforeprint', () => {
     if (antes === null) { const vis = [...document.querySelectorAll('.g-sec')].find((s) => !s.hidden); antes = vis ? vis.id : 'gestion'; }
