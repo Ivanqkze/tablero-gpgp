@@ -68,8 +68,13 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
       });
     });
   }
-  let raf = 0;
-  function schedule() { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; drawAll(); }); }
+  let pend = false;
+  function schedule() {
+    if (pend) return; pend = true;
+    const run = () => { if (!pend) return; pend = false; drawAll(); };
+    if (document.hidden) setTimeout(run, 0); else { requestAnimationFrame(run); setTimeout(run, 120); }
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) schedule(); });
   window.dash = {
     colors: ['#9B2247', '#1E5B4F', '#A57F2C', '#98989A', '#611232'],
     data,
