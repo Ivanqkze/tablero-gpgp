@@ -34,6 +34,52 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
 #gpgp-carga.gpgp-error{color:#9B0F15;border-color:#9B0F15}
 #gpgp-carga button{appearance:none;border:0;background:none;color:#9B2247;text-decoration:underline;font:inherit;cursor:pointer;padding:0}
 @media print{#gpgp-carga{display:none}}
+/* Diseño responsivo: celular y tableta */
+.g-solo-movil{display:none}
+@media (max-width:640px){
+  #dash-root .g-solo-movil{display:block}
+  #dash-root .g-main{padding-left:14px;padding-right:14px;gap:16px}
+  #dash-root .g-gob-top{padding:10px 14px;min-height:52px}
+  #dash-root .g-gob-logo{height:34px}
+  #dash-root .g-gob-sub{padding:0 6px}
+  #dash-root .g-brand{padding:14px 16px}
+  #dash-root .g-title{font-size:23px}
+  #dash-root .g-logo{height:36px;width:auto}
+  #dash-root .g-lede{font-size:15px}
+  #dash-root .g-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #dash-root .g-card{padding:12px}
+  #dash-root .g-k-val{font-size:24px}
+  #dash-root .g-filters{gap:8px}
+  #dash-root .g-ms{flex:1 1 100%;min-width:0}
+  #dash-root .g-ms-pop{left:0;right:0;min-width:0;max-width:none}
+  #dash-root .g-ms-val{max-width:none}
+  #dash-root .g-grid2{gap:24px}
+  /* Tablas como tarjetas */
+  #dash-root .g-scroll:has(.g-cards){max-height:70vh;border:1px solid var(--color-border-line)}
+  #dash-root .g-table.g-cards{min-width:0}
+  #dash-root .g-table.g-cards thead{display:none}
+  #dash-root .g-table.g-cards,#dash-root .g-table.g-cards tbody,#dash-root .g-table.g-cards tr{display:block;width:100%}
+  #dash-root .g-table.g-cards tr{padding:10px 12px;border-bottom:1px solid var(--color-border-line)}
+  #dash-root .g-table.g-cards td{display:grid;grid-template-columns:36% minmax(0,1fr);gap:8px;padding:3px 0;border:0;min-width:0 !important;max-width:none;text-align:left !important;white-space:normal}
+  #dash-root .g-table.g-cards td[colspan]{display:block}
+  #dash-root .g-table.g-cards td::before{content:attr(data-label);font-size:11px;font-weight:600;color:var(--color-fg-muted);text-transform:uppercase;letter-spacing:.02em;padding-top:2px}
+  #dash-root .g-table.g-cards td[colspan]::before{content:none}
+  #dash-root .g-table.g-cards .g-clamp{min-width:0;max-width:none;-webkit-line-clamp:4}
+  #dash-root .g-table.g-cards .g-pill{white-space:normal}
+  /* Ruta de oficialización compacta */
+  #dash-root .g-pipe{min-width:0}
+  #dash-root .g-pipe thead{display:none}
+  #dash-root .g-pipe tbody{display:block}
+  #dash-root .g-pipe tr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:10px 8px;border-bottom:1px solid var(--color-border-line)}
+  #dash-root .g-pipe td{border:0;padding:2px 4px}
+  #dash-root .g-pipe td:nth-child(1),#dash-root .g-pipe td:nth-child(2),#dash-root .g-pipe td:last-child{grid-column:1/-1;min-width:0 !important}
+  #dash-root .g-pipe td.g-st{height:34px;min-width:0}
+  #dash-root .g-pipe .g-step{height:34px}
+  #dash-root .g-foot-in{padding:24px 16px}
+}
+@media (min-width:641px) and (max-width:1024px){
+  #dash-root .g-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 </style>
 <script>
 /* Motor mínimo del tablero: datos, cálculos, dibujos y filtros */
@@ -66,6 +112,10 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
         if (el.closest('[hidden]')) return;
         try { draws[n](el); } catch (e) { console.error('Dibujo ' + n, e); }
       });
+    });
+    document.querySelectorAll('table.g-cards').forEach((t) => {
+      const hs = [...t.querySelectorAll('thead th')].map((th) => th.textContent.trim());
+      t.querySelectorAll('tbody tr').forEach((tr) => [...tr.children].forEach((td, i) => { if (hs[i] && td.colSpan < 2) td.setAttribute('data-label', hs[i]); }));
     });
   }
   let pend = false;
@@ -307,7 +357,7 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
       <h2 class="g-h2">Solicitudes abiertas, de la más antigua a la más reciente</h2>
       <p class="g-note">Días contados desde la fecha de solicitud hasta hoy. Las que no traen fecha van al final.</p>
       <div class="g-scroll">
-        <table class="g-table" data-source="abiertas" data-row-key="id">
+        <table class="g-table g-cards" data-source="abiertas" data-row-key="id">
           <thead><tr>
             <th data-field="id">Folio</th>
             <th data-field="cip">CIP</th>
@@ -342,7 +392,7 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
           <h2 class="g-h2">Pagos por comprobar</h2>
           <p class="g-note">Ordenados por fecha máxima de comprobación.</p>
           <div class="g-scroll">
-            <table class="g-table" data-source="pag_pend" data-row-key="id">
+            <table class="g-table g-cards" data-source="pag_pend" data-row-key="id">
               <thead><tr>
                 <th data-field="id">Folio</th>
                 <th data-field="cip">CIP</th>
@@ -383,6 +433,7 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
         <li><span class="g-dot" data-sw="Requiere gestión"></span> Etapa actual, requiere gestión</li>
         <li><span class="g-dot" data-sw="Detenido"></span> Etapa actual, detenido</li>
       </ul>
+      <p class="g-note g-solo-movil">Cada fila muestra las 7 etapas de izquierda a derecha: Elaboración, Consulta pública, Consejo de DU, Cabildo, Dictamen estatal, Periódico Oficial y Registro de la Propiedad.</p>
       <div class="g-scroll g-free">
         <table class="g-table g-pipe" data-source="instrumentos" data-row-key="id">
           <thead><tr>
@@ -405,12 +456,12 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
     <div class="g-block" id="p-detalle">
       <h2 class="g-h2">Situación y siguientes pasos por instrumento</h2>
       <div class="g-scroll g-free">
-        <table class="g-table" data-source="instrumentos" data-row-key="id">
+        <table class="g-table g-cards" data-source="instrumentos" data-row-key="id">
           <thead><tr>
             <th data-field="cip">CIP</th>
             <th data-field="instrumento">Instrumento</th>
             <th data-field="etapa_nombre">Etapa actual</th>
-            <th data-field="situacion">Situación al corte</th>
+            <th data-field="situacion">Situación actual</th>
             <th data-field="proxima_accion">Siguientes pasos</th>
             <th data-field="monto_referencia" class="g-num">Monto de referencia</th>
           </tr></thead>
@@ -422,14 +473,14 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
     <div class="g-block" id="p-estudios">
       <h2 class="g-h2">Estudios técnicos especializados</h2>
       <div class="g-scroll g-free">
-        <table class="g-table" data-source="estudios" data-row-key="id">
+        <table class="g-table g-cards" data-source="estudios" data-row-key="id">
           <thead><tr>
             <th data-field="cip">CIP</th>
             <th data-field="estudio">Estudio</th>
             <th data-field="estado">Estado</th>
             <th data-field="anio" class="g-num">Año</th>
             <th data-field="avance_pct" class="g-num">Avance</th>
-            <th data-field="situacion">Situación al corte</th>
+            <th data-field="situacion">Situación actual</th>
             <th data-field="proxima_accion">Siguientes pasos</th>
           </tr></thead>
           <tbody data-draw="tb_est"></tbody>
@@ -469,7 +520,7 @@ window.G = (() => {
   G.toList = (v) => Array.isArray(v) ? v.filter((x) => x !== '' && x !== null) : (v ? [v] : []);
   G.todayISO = () => { const t = new Date(); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); };
   G.daysBetween = (a, b) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 864e5);
-  G.personas = (s) => { const v = s || 'Sin asignar'; if (/^gcp/i.test(v)) return ['GCP / Delegación CIP']; return v.split('/').map((t) => t.trim()).filter(Boolean).map((t) => NORM[t] || t); };
+  G.personas = (s) => { const v = s || 'Sin asignar'; if (/^gcp/i.test(v)) return ['GCP / Delegación CIP']; return v.split(/[\/,;]/).map((t) => t.trim()).filter(Boolean).map((t) => NORM[t] || t); };
   G.fmtDate = (iso) => { if (!iso) return 'Sin fecha'; const [y, m, d] = String(iso).split('-'); return d + '/' + m + '/' + y; };
   G.mes = (ym, multi) => { const [y, m] = ym.split('-'); return MESES[+m - 1] + (multi ? ' ' + y.slice(2) : ''); };
   G.mesLargo = (ym) => { const [y, m] = ym.split('-'); return MESES[+m - 1] + ' ' + y; };
@@ -1046,6 +1097,17 @@ dash.draw('tb_est', (tb) => {
     const r = Papa.parse(texto, {header: true, skipEmptyLines: 'greedy', transformHeader: (h) => String(h).replace(/^\uFEFF/, '').trim()});
     return r.data;
   }
+  // Etapas de oficialización: acepta "4", "4. Cabildo" o el nombre completo
+  const ETAPAS = ['Elaboración', 'Consulta pública', 'Sesión del Consejo de Desarrollo Urbano del Municipio', 'Sesión de Cabildo del Ayuntamiento', 'Dictamen Técnico del Estado', 'Publicación en el Periódico Oficial Estatal', 'Inscripción en el Registro de la Propiedad'];
+  const etapaNum = (v) => {
+    const s = txt(v); if (!s) return null;
+    const m = s.match(/^\s*([1-7])\b/); if (m) return +m[1];
+    const low = s.toLowerCase();
+    const claves = [['elabor', 1], ['consulta', 2], ['consejo', 3], ['cabildo', 4], ['dictamen', 5], ['periódico', 6], ['periodico', 6], ['publicaci', 6], ['registro', 7], ['inscrip', 7]];
+    const k = claves.find(([c]) => low.includes(c));
+    return k ? k[1] : null;
+  };
+
   function leerDirecto(url) {
     return new Promise((resolve, reject) => {
       Papa.parse(url, {
@@ -1101,14 +1163,15 @@ dash.draw('tb_est', (tb) => {
         est.push({
           id: folio, cip: txt(r['CIP']), estudio: txt(r['Nombre']), estado: txt(r['Estado']), anio: entero(r['Año']),
           avance_pct: porcentaje(r['Avance (%)']) ?? 0, situacion: txt(r['Situación']), proxima_accion: txt(r['Siguientes pasos']),
-          monto_referencia: numero(r['Monto de referencia']), fecha_corte: fecha(r['Fecha de corte'])
+          monto_referencia: numero(r['Monto de referencia']), fecha_corte: fecha(r['Fecha de actualización']) || fecha(r['Fecha de corte'])
         });
       } else {
+        const nEtapa = etapaNum(r['Etapa actual']) ?? etapaNum(r['Etapa actual (1-7)']);
         ins.push({
           id: folio, cip: txt(r['CIP']), municipio: txt(r['Municipio']), instrumento: txt(r['Nombre']), grupo: txt(r['Estado']),
-          etapa_actual: entero(r['Etapa actual (1-7)']) ?? 0, etapa_nombre: txt(r['Nombre de la etapa']), semaforo: txt(r['Semáforo']),
+          etapa_actual: nEtapa ?? 0, etapa_nombre: txt(r['Nombre de la etapa']) || (nEtapa ? ETAPAS[nEtapa - 1] : null), semaforo: txt(r['Semáforo']),
           situacion: txt(r['Situación']), proxima_accion: txt(r['Siguientes pasos']), monto_referencia: numero(r['Monto de referencia']),
-          fecha_corte: fecha(r['Fecha de corte'])
+          fecha_corte: fecha(r['Fecha de actualización']) || fecha(r['Fecha de corte'])
         });
       }
     });
