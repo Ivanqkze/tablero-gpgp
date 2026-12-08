@@ -288,6 +288,20 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
 .g-callout{border:0;background:none;padding:0;font-size:12px;color:#6B6B6B}
 .g-callout b{font-weight:600;color:#4A4A4A}
 @media (max-width:640px){#dash-root .g-kpis{gap:1px}#dash-root .g-brand{padding:14px 0 12px}}
+/* Filtros compactos */
+.g-filters{gap:8px;align-items:center}
+.g-ms{min-width:0}
+.g-ms > summary{flex-direction:row;align-items:center;gap:6px;height:32px;padding:0 28px 0 10px;border-radius:2px;background:#fff;border-color:#D4D1CA}
+.g-ms > summary::after{right:10px;width:5px;height:5px;border-width:0 1.5px 1.5px 0}
+.g-ms-lab{font-size:12px;text-transform:none;letter-spacing:0;color:#6B6B6B}
+.g-ms-lab::after{content:":"}
+.g-ms-val{font-size:13px;max-width:160px}
+.g-btn{height:32px;padding:0 10px;font-size:12px;border:0;background:none;color:#6B6B6B;text-decoration:underline;text-underline-offset:2px}
+.g-btn:hover{color:#611232}
+.g-card{padding:12px 14px}
+.g-k-val{font-size:24px}
+.g-k-lab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:640px){#dash-root .g-ms{flex:1 1 calc(50% - 8px)}#dash-root .g-ms-val{max-width:none}}
 </style>
 
 <div class="g-wrap">
@@ -351,7 +365,7 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
       <div class="g-card" id="k-concluidas"><p class="g-k-lab">Concluidas</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="concluidas" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub"><span data-draw="kpi" data-source="kpi_gestion" data-field="pct_concluidas" data-row="0" data-fmt="pct">—</span> del total</p></div>
       <div class="g-card" id="k-proceso"><p class="g-k-lab">En proceso</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="en_proceso" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub"><span data-draw="kpi" data-source="kpi_gestion" data-field="suspendidas" data-row="0" data-fmt="int">—</span> suspendidas</p></div>
       <div class="g-card" id="k-sinestatus"><p class="g-k-lab">Sin estatus registrado</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="sin_estatus" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub">Incluidas en abiertas</p></div>
-      <div class="g-card" id="k-90"><p class="g-k-lab">Abiertas con más de 90 días</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="abiertas_90" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub">de <span data-draw="kpi" data-source="kpi_gestion" data-field="abiertas" data-row="0" data-fmt="int">—</span> abiertas · <span data-draw="kpi" data-source="kpi_gestion" data-field="abiertas_sin_fecha" data-row="0" data-fmt="int">—</span> sin fecha</p></div>
+      <div class="g-card" id="k-90"><p class="g-k-lab">Abiertas &gt; 90 días</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="abiertas_90" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub">de <span data-draw="kpi" data-source="kpi_gestion" data-field="abiertas" data-row="0" data-fmt="int">—</span> abiertas · <span data-draw="kpi" data-source="kpi_gestion" data-field="abiertas_sin_fecha" data-row="0" data-fmt="int">—</span> sin fecha</p></div>
       <div class="g-card" id="k-porcomprobar"><p class="g-k-lab">Pagos por comprobar</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="por_comprobar" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub"><span data-draw="kpi" data-source="kpi_gestion" data-field="vencidos" data-row="0" data-fmt="int" data-alert="1">—</span> vencidos · <span data-draw="kpi" data-source="kpi_gestion" data-field="monto_por_comprobar" data-row="0" data-fmt="money">—</span></p></div>
     </div>
 
