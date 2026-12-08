@@ -1109,10 +1109,10 @@ dash.draw('tb_est', (tb) => {
 /* Conexión a Google Sheets: se lee cada vez que alguien abre o recarga la página */
 (function () {
   const FUENTES = {
-    gestion: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRTV8u2PUfx42F8LAClwOT-x7-Fzqh4xgH4jKVzkf7JFgdObEokBSiIMu9URHimSA/pub?gid=346769418&single=true&output=csv',
-    planeacion: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRTV8u2PUfx42F8LAClwOT-x7-Fzqh4xgH4jKVzkf7JFgdObEokBSiIMu9URHimSA/pub?gid=1470288542&single=true&output=csv',
-    // Registro por oficio (hoja Pagos publicada aparte). Vacío mientras se usa el registro anterior.
-    pagos: ''
+    // Registro GPGP en Google Sheets (hojas publicadas como CSV)
+    gestion: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTiDoLUcG6rJ7GVLyJEg_IUnUfS5BtRYs1c3SruV6btfC60vOfB09QwMrPy2N8x4Q/pub?gid=57048365&single=true&output=csv',
+    pagos: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTiDoLUcG6rJ7GVLyJEg_IUnUfS5BtRYs1c3SruV6btfC60vOfB09QwMrPy2N8x4Q/pub?gid=1473681427&single=true&output=csv',
+    planeacion: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTiDoLUcG6rJ7GVLyJEg_IUnUfS5BtRYs1c3SruV6btfC60vOfB09QwMrPy2N8x4Q/pub?gid=976870157&single=true&output=csv'
   };
 
   // Limpieza de valores (fechas dd/mm/aaaa, montos $1,234.56, porcentajes 71%)
