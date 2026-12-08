@@ -573,7 +573,11 @@ window.G = (() => {
       default: return String(v);
     }
   };
-  G.statusColor = (s) => ({'Concluida': 'var(--g-verde)', 'En proceso': 'var(--g-dorado)', 'Sin estatus': 'var(--g-gris)', 'Suspendida': 'var(--g-guinda)'}[s] || 'var(--g-gris)');
+  // Estatus: los que no son Concluida, Suspendida o Cancelada(o) cuentan como abiertos
+  G.CERRADOS = ['Concluida', 'Suspendida', 'Cancelada', 'Cancelado'];
+  G.abierta = (r) => !G.CERRADOS.includes(r.estatus);
+  G.grupo = (r) => r.estatus === 'Concluida' ? 'Concluida' : (r.estatus === 'Suspendida' || /^cancelad/i.test(r.estatus)) ? 'Suspendida' : r.estatus === 'Sin estatus' ? 'Sin estatus' : 'En proceso';
+  G.statusColor = (s) => ({'Concluida': 'var(--g-verde)', 'En proceso': 'var(--g-dorado)', 'Sin estatus': 'var(--g-gris)', 'Suspendida': 'var(--g-guinda)'}[s] || (/^cancelad/i.test(s || '') ? 'var(--g-guinda)' : s ? 'var(--g-dorado)' : 'var(--g-gris)'));
   G.semColor = (s) => ({'Avanza': 'var(--g-verde)', 'Requiere gestión': 'var(--g-dorado)', 'Detenido': 'var(--g-rojo)'}[s] || 'var(--g-gris)');
   G.td = (tr, text, cls) => { const td = tr.insertCell(); if (cls) td.className = cls; td.textContent = (text === null || text === undefined || text === '') ? '—' : String(text); return td; };
   G.msgRow = (tb, cols, text) => { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = cols; td.className = 'g-note'; td.textContent = text; };
@@ -682,7 +686,7 @@ dash.calc('kpi_gestion', {
   description: 'Conteos de solicitudes por estatus y de pagos por etapa de comprobación. Abiertas = en proceso + sin estatus.',
   fn: (solicitudes, pagos) => {
     const n = (f) => solicitudes.filter(f).length;
-    const abiertas = solicitudes.filter((r) => r.estatus === 'En proceso' || r.estatus === 'Sin estatus');
+    const abiertas = solicitudes.filter(G.abierta);
     const total = solicitudes.length;
     const concluidas = n((r) => r.estatus === 'Concluida');
     const porComprobar = pagos.filter((r) => r.estatus === 'Por comprobar');
@@ -690,9 +694,9 @@ dash.calc('kpi_gestion', {
       total,
       concluidas,
       pct_concluidas: total ? Math.round(concluidas / total * 100) : null,
-      en_proceso: n((r) => r.estatus === 'En proceso'),
+      en_proceso: n((r) => G.grupo(r) === 'En proceso'),
       sin_estatus: n((r) => r.estatus === 'Sin estatus'),
-      suspendidas: n((r) => r.estatus === 'Suspendida'),
+      suspendidas: n((r) => G.grupo(r) === 'Suspendida'),
       abiertas: abiertas.length,
       abiertas_90: abiertas.filter((r) => r.dias !== null && r.dias > 90).length,
       abiertas_sin_fecha: abiertas.filter((r) => r.dias === null).length,
@@ -721,9 +725,9 @@ dash.calc('sol_cip', {
   fn: (solicitudes) => {
     const m = d3.rollup(solicitudes, (v) => ({
       concluida: v.filter((r) => r.estatus === 'Concluida').length,
-      en_proceso: v.filter((r) => r.estatus === 'En proceso').length,
+      en_proceso: v.filter((r) => G.grupo(r) === 'En proceso').length,
       sin_estatus: v.filter((r) => r.estatus === 'Sin estatus').length,
-      suspendida: v.filter((r) => r.estatus === 'Suspendida').length,
+      suspendida: v.filter((r) => G.grupo(r) === 'Suspendida').length,
       total: v.length
     }), (r) => r.cip || 'Sin CIP');
     return [...m].map(([cip, o]) => ({cip, ...o})).sort((a, b) => b.total - a.total);
@@ -736,7 +740,7 @@ dash.calc('sol_tipo', {
   description: 'Total y abiertas (en proceso o sin estatus) de cada tipo de trámite.',
   fn: (solicitudes) => {
     const m = d3.rollup(solicitudes, (v) => ({
-      abiertas: v.filter((r) => r.estatus === 'En proceso' || r.estatus === 'Sin estatus').length,
+      abiertas: v.filter(G.abierta).length,
       total: v.length
     }), (r) => r.tipo || 'Otros');
     return [...m].map(([tipo, o]) => ({tipo, abiertas: o.abiertas, cerradas: o.total - o.abiertas, total: o.total})).sort((a, b) => b.total - a.total);
@@ -770,7 +774,7 @@ dash.calc('abiertas', {
   title: 'Solicitudes abiertas por antigüedad',
   description: 'Solicitudes en proceso o sin estatus, de la más antigua a la más reciente; las que no traen fecha al final.',
   fn: (solicitudes) => solicitudes
-    .filter((r) => r.estatus === 'En proceso' || r.estatus === 'Sin estatus')
+    .filter(G.abierta)
     .sort((a, b) => (b.dias ?? -1) - (a.dias ?? -1))
 });
 
@@ -851,7 +855,7 @@ G.opciones = (param) => {
   }
   let list = [...cuenta.keys()];
   if (param === 'estatus') {
-    const orden = ['Concluida', 'En proceso', 'Sin estatus', 'Suspendida'];
+    const orden = ['Sin iniciar', 'En proceso', 'En espera de respuesta', 'Pendiente de pago', 'Pendiente de documentación', 'En firma', 'Sin estatus', 'Concluida', 'Suspendida', 'Cancelada'];
     list = [...orden.filter((x) => cuenta.has(x)), ...list.filter((x) => !orden.includes(x))];
   } else {
     list.sort((a, b) => (a === 'Sin asignar') - (b === 'Sin asignar') || a.localeCompare(b, 'es'));
@@ -1174,19 +1178,19 @@ dash.draw('tb_est', (tb) => {
     });
   }
 
-  // Registro por oficio: una fila por oficio de solicitud (hoja Oficios)
+  // Registro nuevo (hoja Gestión de proyectos): una fila por oficio y lote, sin folio
   const esRegistroOficios = (rows) => rows.length > 0 && ('Oficio de solicitud' in rows[0]) && !('Folio' in rows[0]);
   function oficios(rows) {
     const sol = [];
-    rows.forEach((r) => {
-      const id = txt(r['Oficio de solicitud']); if (!id) return;
-      const resp = [txt(r['Responsable']), txt(r['Apoyo'])].filter(Boolean).join(', ');
+    rows.forEach((r, i) => {
+      const of = txt(r['Oficio de solicitud']);
+      if (!of && !txt(r['Asunto']) && !txt(r['Lote o predio'])) return;
       sol.push({
-        id, fuente: null, fecha_solicitud: fecha(r['Fecha del oficio']), cip: txt(r['CIP']),
-        area_solicitante: txt(r['Área solicitante']), oficio_solicitud: /^SIN OFICIO/i.test(id) ? null : id, tipo: txt(r['Tipo de trámite']),
-        asunto: txt(r['Asunto']), lote: txt(r['Lote o predio']), responsable: resp || null, documento: null,
+        id: (of || 'Sin oficio') + ' · fila ' + (i + 2), fuente: null, fecha_solicitud: fecha(r['Fecha del oficio']), cip: txt(r['CIP']),
+        area_solicitante: txt(r['Área solicitante']), oficio_solicitud: of, tipo: txt(r['Tipo de trámite']),
+        asunto: txt(r['Asunto']), lote: txt(r['Lote o predio']), responsable: txt(r['Responsable']), documento: null,
         oficios_respuesta: txt(r['Oficio(s) de respuesta']), fecha_ultima_respuesta: fecha(r['Fecha de última respuesta']),
-        estatus: txt(r['Estatus']) || 'Sin estatus', detalle_estatus: txt(r['Situación actual / siguiente paso']), nota_calidad: txt(r['Alerta'])
+        estatus: txt(r['Estatus']) || 'Sin estatus', detalle_estatus: txt(r['Situación actual']), nota_calidad: txt(r['Observaciones'])
       });
     });
     return sol;
@@ -1203,7 +1207,7 @@ dash.draw('tb_est', (tb) => {
         oficio_antecedente: of, oficio_tesoreria: txt(r['Oficio a Tesorería']), folio_sap: txt(r['Folio SAP']),
         fecha_pago: fecha(r['Fecha de pago']), fecha_max_comprobacion: fecha(r['Fecha máx. de comprobación']), prorroga: siNo(r['Prórroga']),
         comprobacion_sap: null, comprobacion_entregada: entrega, acuse_devuelto: acuse,
-        estatus: txt(r['Estatus']) || (acuse === 'Sí' ? 'Comprobado' : entrega ? 'Comprobación entregada' : 'Por comprobar'), solicitud_relacionada: null
+        estatus: txt(r['Estatus']) || (acuse === 'Sí' ? 'Comprobado' : entrega ? 'Comprobación entregada' : 'Por comprobar'), solicitud_relacionada: null, observaciones: txt(r['Observaciones'])
       });
     });
     return pag;
