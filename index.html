@@ -288,6 +288,8 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
 .g-callout{border:0;background:none;padding:0;font-size:12px;color:#6B6B6B}
 .g-callout b{font-weight:600;color:#4A4A4A}
 @media (max-width:640px){#dash-root .g-kpis{gap:1px}#dash-root .g-brand{padding:14px 0 12px}}
+.g-k-val small{font-size:13px;font-weight:400;color:#6B6B6B}
+.g-calidad{margin-top:-4px}
 /* Filtros compactos */
 .g-filters{gap:8px;align-items:center}
 .g-ms{min-width:0}
@@ -361,13 +363,14 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
     </div>
 
     <div class="g-kpis" id="g-indicadores">
-      <div class="g-card" id="k-total"><p class="g-k-lab">Solicitudes registradas</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="total" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub">Total del registro</p></div>
-      <div class="g-card" id="k-concluidas"><p class="g-k-lab">Concluidas</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="concluidas" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub"><span data-draw="kpi" data-source="kpi_gestion" data-field="pct_concluidas" data-row="0" data-fmt="pct">—</span> del total</p></div>
-      <div class="g-card" id="k-proceso"><p class="g-k-lab">En proceso</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="en_proceso" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub"><span data-draw="kpi" data-source="kpi_gestion" data-field="suspendidas" data-row="0" data-fmt="int">—</span> suspendidas</p></div>
-      <div class="g-card" id="k-sinestatus"><p class="g-k-lab">Sin estatus registrado</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="sin_estatus" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub">Incluidas en abiertas</p></div>
-      <div class="g-card" id="k-90"><p class="g-k-lab">Abiertas &gt; 90 días</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="abiertas_90" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub">de <span data-draw="kpi" data-source="kpi_gestion" data-field="abiertas" data-row="0" data-fmt="int">—</span> abiertas · <span data-draw="kpi" data-source="kpi_gestion" data-field="abiertas_sin_fecha" data-row="0" data-fmt="int">—</span> sin fecha</p></div>
-      <div class="g-card" id="k-porcomprobar"><p class="g-k-lab">Pagos por comprobar</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="por_comprobar" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub"><span data-draw="kpi" data-source="kpi_gestion" data-field="vencidos" data-row="0" data-fmt="int" data-alert="1">—</span> vencidos · <span data-draw="kpi" data-source="kpi_gestion" data-field="monto_por_comprobar" data-row="0" data-fmt="money">—</span></p></div>
+      <div class="g-card" id="k-abiertas"><p class="g-k-lab">Solicitudes abiertas</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="abiertas" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub">de <span data-draw="kpi" data-source="kpi_gestion" data-field="total" data-row="0" data-fmt="int">—</span> registradas</p></div>
+      <div class="g-card" id="k-conclusion"><p class="g-k-lab">Tasa de conclusión</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="pct_concluidas" data-row="0" data-fmt="pct">—</span></p><p class="g-k-sub"><span data-draw="kpi" data-source="kpi_gestion" data-field="concluidas" data-row="0" data-fmt="int">—</span> concluidas</p></div>
+      <div class="g-card" id="k-antig"><p class="g-k-lab">Antigüedad mediana</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="mediana_dias" data-row="0" data-fmt="int">—</span> <small>días</small></p><p class="g-k-sub">de las solicitudes abiertas</p></div>
+      <div class="g-card" id="k-90"><p class="g-k-lab">Rezago mayor a 90 días</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="abiertas_90" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub"><span data-draw="kpi" data-source="kpi_gestion" data-field="pct_90" data-row="0" data-fmt="pct">—</span> de las abiertas · meta &lt; 50</p></div>
+      <div class="g-card" id="k-sinmov"><p class="g-k-lab">Sin movimiento en 90 días</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="sin_mov_90" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub">sin respuesta registrada</p></div>
+      <div class="g-card" id="k-vencidos-g"><p class="g-k-lab">Pagos vencidos</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="vencidos" data-row="0" data-fmt="int" data-alert="1">—</span></p><p class="g-k-sub">sin comprobar · meta 0</p></div>
     </div>
+    <p class="g-note g-calidad" id="g-calidad">Calidad del registro: <span data-draw="kpi" data-source="kpi_gestion" data-field="sin_resp_abiertas" data-row="0" data-fmt="int">—</span> solicitudes abiertas sin responsable asignado · <span data-draw="kpi" data-source="kpi_gestion" data-field="sin_estatus" data-row="0" data-fmt="int">—</span> sin estatus · <span data-draw="kpi" data-source="kpi_gestion" data-field="abiertas_sin_fecha" data-row="0" data-fmt="int">—</span> sin fecha de solicitud.</p>
 
     <div class="g-grid2">
       <div class="g-block" id="g-por-cip">
@@ -412,9 +415,9 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
       <h2 class="g-h2">Pagos de derechos</h2>
       <div class="g-kpis">
         <div class="g-card" id="k-monto"><p class="g-k-lab">Monto pagado</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="monto_total" data-row="0" data-fmt="moneyShort">—</span></p><p class="g-k-sub"><span data-draw="kpi" data-source="kpi_gestion" data-field="pagos" data-row="0" data-fmt="int">—</span> pagos registrados</p></div>
-        <div class="g-card" id="k-comprobados"><p class="g-k-lab">Comprobados con acuse</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="comprobados" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub">Con acuse de recibo</p></div>
-        <div class="g-card" id="k-acuse"><p class="g-k-lab">Comprobación entregada, sin acuse</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="acuse_pendiente" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub">Pendientes de acuse</p></div>
-        <div class="g-card" id="k-vencidos"><p class="g-k-lab">Vencidos sin comprobar</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="vencidos" data-row="0" data-fmt="int" data-alert="1">—</span></p><p class="g-k-sub">Fuera de plazo</p></div>
+        <div class="g-card" id="k-comprobados"><p class="g-k-lab">Ciclo de comprobación cerrado</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="pct_comprobados" data-row="0" data-fmt="pct">—</span></p><p class="g-k-sub"><span data-draw="kpi" data-source="kpi_gestion" data-field="comprobados" data-row="0" data-fmt="int">—</span> de <span data-draw="kpi" data-source="kpi_gestion" data-field="pagos" data-row="0" data-fmt="int">—</span> pagos con acuse</p></div>
+        <div class="g-card" id="k-acuse"><p class="g-k-lab">Pendientes de acuse</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="acuse_pendiente" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub">comprobación entregada</p></div>
+        <div class="g-card" id="k-vencidos"><p class="g-k-lab">Vencidos sin comprobar</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="vencidos" data-row="0" data-fmt="int" data-alert="1">—</span></p><p class="g-k-sub">fecha límite rebasada</p></div>
       </div>
       <div class="g-grid2">
         <div class="g-block" id="g-pagos-mes">
@@ -693,6 +696,11 @@ dash.calc('kpi_gestion', {
       abiertas: abiertas.length,
       abiertas_90: abiertas.filter((r) => r.dias !== null && r.dias > 90).length,
       abiertas_sin_fecha: abiertas.filter((r) => r.dias === null).length,
+      pct_90: abiertas.length ? Math.round(abiertas.filter((r) => r.dias !== null && r.dias > 90).length / abiertas.length * 100) : null,
+      mediana_dias: (() => { const d = abiertas.map((r) => r.dias).filter((x) => x !== null).sort((x, y) => x - y); return d.length ? d[Math.floor(d.length / 2)] : null; })(),
+      sin_mov_90: abiertas.filter((r) => { const f = r.fecha_ultima_respuesta || r.fecha_solicitud; return f && G.daysBetween(f, G.todayISO()) > 90; }).length,
+      sin_resp_abiertas: abiertas.filter((r) => !r.responsable || /sin asignar/i.test(r.responsable)).length,
+      pct_comprobados: pagos.length ? Math.round(pagos.filter((r) => r.estatus === 'Comprobado').length / pagos.length * 100) : null,
       pagos: pagos.length,
       monto_total: Math.round(d3.sum(pagos, (r) => r.monto) * 100) / 100,
       comprobados: pagos.filter((r) => r.estatus === 'Comprobado').length,
