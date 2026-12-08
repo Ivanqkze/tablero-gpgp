@@ -557,7 +557,7 @@ window.G = (() => {
   G.toList = (v) => Array.isArray(v) ? v.filter((x) => x !== '' && x !== null) : (v ? [v] : []);
   G.todayISO = () => { const t = new Date(); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); };
   G.daysBetween = (a, b) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 864e5);
-  G.personas = (s) => { const v = s || 'Sin asignar'; if (/^gcp/i.test(v)) return ['GCP / Delegación CIP']; return v.split(/[\/,;]/).map((t) => t.trim()).filter(Boolean).map((t) => NORM[t] || t); };
+  G.personas = (s) => { const v = s || 'Sin asignar'; if (/^gcp/i.test(v)) return ['GCP / Delegación CIP']; return v.split(/[\/,;]|\s+y\s+/).map((t) => t.trim()).filter(Boolean).map((t) => NORM[t] || t); };
   G.fmtDate = (iso) => { if (!iso) return 'Sin fecha'; const [y, m, d] = String(iso).split('-'); return d + '/' + m + '/' + y; };
   G.mes = (ym, multi) => { const [y, m] = ym.split('-'); return MESES[+m - 1] + (multi ? ' ' + y.slice(2) : ''); };
   G.mesLargo = (ym) => { const [y, m] = ym.split('-'); return MESES[+m - 1] + ' ' + y; };
