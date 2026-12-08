@@ -1106,7 +1106,9 @@ dash.draw('tb_est', (tb) => {
 (function () {
   const FUENTES = {
     gestion: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRTV8u2PUfx42F8LAClwOT-x7-Fzqh4xgH4jKVzkf7JFgdObEokBSiIMu9URHimSA/pub?gid=346769418&single=true&output=csv',
-    planeacion: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRTV8u2PUfx42F8LAClwOT-x7-Fzqh4xgH4jKVzkf7JFgdObEokBSiIMu9URHimSA/pub?gid=1470288542&single=true&output=csv'
+    planeacion: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRTV8u2PUfx42F8LAClwOT-x7-Fzqh4xgH4jKVzkf7JFgdObEokBSiIMu9URHimSA/pub?gid=1470288542&single=true&output=csv',
+    // Registro por oficio (hoja Pagos publicada aparte). Vacío mientras se usa el registro anterior.
+    pagos: ''
   };
 
   // Limpieza de valores (fechas dd/mm/aaaa, montos $1,234.56, porcentajes 71%)
@@ -1172,7 +1174,43 @@ dash.draw('tb_est', (tb) => {
     });
   }
 
+  // Registro por oficio: una fila por oficio de solicitud (hoja Oficios)
+  const esRegistroOficios = (rows) => rows.length > 0 && ('Oficio de solicitud' in rows[0]) && !('Folio' in rows[0]);
+  function oficios(rows) {
+    const sol = [];
+    rows.forEach((r) => {
+      const id = txt(r['Oficio de solicitud']); if (!id) return;
+      const resp = [txt(r['Responsable']), txt(r['Apoyo'])].filter(Boolean).join(', ');
+      sol.push({
+        id, fuente: null, fecha_solicitud: fecha(r['Fecha del oficio']), cip: txt(r['CIP']),
+        area_solicitante: txt(r['Área solicitante']), oficio_solicitud: /^SIN OFICIO/i.test(id) ? null : id, tipo: txt(r['Tipo de trámite']),
+        asunto: txt(r['Asunto']), lote: txt(r['Lote o predio']), responsable: resp || null, documento: null,
+        oficios_respuesta: txt(r['Oficio(s) de respuesta']), fecha_ultima_respuesta: fecha(r['Fecha de última respuesta']),
+        estatus: txt(r['Estatus']) || 'Sin estatus', detalle_estatus: txt(r['Situación actual / siguiente paso']), nota_calidad: txt(r['Alerta'])
+      });
+    });
+    return sol;
+  }
+  // Hoja Pagos del registro por oficio
+  function pagosOficio(rows) {
+    const pag = [];
+    rows.forEach((r, i) => {
+      const of = txt(r['Oficio de solicitud de pago']); if (!of) return;
+      const acuse = siNo(r['Acuse devuelto']), entrega = fecha(r['Fecha de entrega de comprobación']);
+      pag.push({
+        id: of + ' · ' + (i + 1), fecha_solicitud_pago: fecha(r['Fecha de solicitud']), cip: txt(r['CIP']), lote: txt(r['Lote o predio']),
+        tramite: txt(r['Trámite que se paga']), acreedor: txt(r['Acreedor']), recurso: txt(r['Recurso']), monto: numero(r['Monto']),
+        oficio_antecedente: of, oficio_tesoreria: txt(r['Oficio a Tesorería']), folio_sap: txt(r['Folio SAP']),
+        fecha_pago: fecha(r['Fecha de pago']), fecha_max_comprobacion: fecha(r['Fecha máx. de comprobación']), prorroga: siNo(r['Prórroga']),
+        comprobacion_sap: null, comprobacion_entregada: entrega, acuse_devuelto: acuse,
+        estatus: txt(r['Estatus']) || (acuse === 'Sí' ? 'Comprobado' : entrega ? 'Comprobación entregada' : 'Por comprobar'), solicitud_relacionada: null
+      });
+    });
+    return pag;
+  }
+
   function gestion(rows) {
+    if (esRegistroOficios(rows)) return {sol: oficios(rows), pag: []};
     const sol = [], pag = [];
     rows.forEach((r) => {
       const folio = txt(r['Folio']); if (!folio) return;
@@ -1202,7 +1240,8 @@ dash.draw('tb_est', (tb) => {
   function planeacion(rows) {
     const ins = [], est = [];
     rows.forEach((r) => {
-      const folio = txt(r['Folio']); if (!folio) return;
+      const folio = txt(r['Folio']) || txt(r['Nombre']); if (!folio) return;
+      if (!r['Fecha de actualización'] && r['Actualizado el']) r['Fecha de actualización'] = r['Actualizado el'];
       const tipo = txt(r['Tipo']) || '';
       if (/^estudio/i.test(tipo) || (!tipo && /^E-/i.test(folio))) {
         est.push({
@@ -1240,17 +1279,21 @@ dash.draw('tb_est', (tb) => {
   const fallas = [];
   const pG = leer(FUENTES.gestion).then((rows) => {
     const {sol, pag} = gestion(rows);
-    dash._set('solicitudes', sol, 'ok'); dash._set('pagos', pag, 'ok');
-  }).catch((e) => { console.error('Gestión de proyectos: ' + (e && e.message ? e.message : e)); fallas.push('gestion'); dash._set('solicitudes', [], 'error'); dash._set('pagos', [], 'error'); })
+    dash._set('solicitudes', sol, 'ok');
+    if (!FUENTES.pagos) dash._set('pagos', pag, 'ok');
+  }).catch((e) => { console.error('Gestión de proyectos: ' + (e && e.message ? e.message : e)); fallas.push('gestion'); dash._set('solicitudes', [], 'error'); if (!FUENTES.pagos) dash._set('pagos', [], 'error'); })
     .finally(() => dash._schedule());
+  const pPag = FUENTES.pagos ? leer(FUENTES.pagos).then((rows) => { dash._set('pagos', pagosOficio(rows), 'ok'); })
+    .catch((e) => { console.error('Pagos: ' + (e && e.message ? e.message : e)); fallas.push('pagos'); dash._set('pagos', [], 'error'); })
+    .finally(() => dash._schedule()) : Promise.resolve();
   const pP = leer(FUENTES.planeacion).then((rows) => {
     const {ins, est} = planeacion(rows);
     dash._set('instrumentos', ins, 'ok'); dash._set('estudios', est, 'ok');
   }).catch((e) => { console.error('Planeación: ' + (e && e.message ? e.message : e)); fallas.push('planeacion'); dash._set('instrumentos', [], 'error'); dash._set('estudios', [], 'error'); })
     .finally(() => dash._schedule());
 
-  Promise.all([pG, pP]).then(() => {
-    window.GPGP_ULTIMA = fallas.length === 2 ? null : new Date();
+  Promise.all([pG, pP, pPag]).then(() => {
+    window.GPGP_ULTIMA = fallas.length >= 2 ? null : new Date();
     if (fallas.length) mostrarError(); else aviso.hidden = true;
     dash._schedule();
   });
