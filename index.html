@@ -290,6 +290,15 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
 @media (max-width:640px){#dash-root .g-kpis{gap:1px}#dash-root .g-brand{padding:14px 0 12px}}
 .g-k-val small{font-size:13px;font-weight:400;color:#6B6B6B}
 .g-calidad{margin-top:-4px}
+/* Metas y concentración */
+.g-k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g-k3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g-k-lab{white-space:normal;overflow:visible}
+.g-k-txt{font-size:20px;line-height:1.25;padding:2px 0}
+.g-chip{margin:6px 0 0;align-self:flex-start;font-size:11px;font-weight:600;padding:2px 8px;border-radius:2px;background:#EEE;color:#555}
+.g-chip-bad{background:#F6E3E7;color:#9B2247}
+.g-chip-ok{background:#E1EEEA;color:#1E5B4F}
+@media (max-width:1024px){#dash-root .g-k4{grid-template-columns:repeat(2,minmax(0,1fr))}#dash-root .g-k3{grid-template-columns:1fr}}
 /* Filtros compactos */
 .g-filters{gap:8px;align-items:center}
 .g-ms{min-width:0}
@@ -362,16 +371,25 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
       
     </div>
 
-    <div class="g-kpis" id="g-indicadores">
-      <div class="g-card" id="k-abiertas"><p class="g-k-lab">Solicitudes abiertas</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="abiertas" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub">de <span data-draw="kpi" data-source="kpi_gestion" data-field="total" data-row="0" data-fmt="int">—</span> registradas</p></div>
-      <div class="g-card" id="k-conclusion"><p class="g-k-lab">Tasa de conclusión</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="pct_concluidas" data-row="0" data-fmt="pct">—</span></p><p class="g-k-sub"><span data-draw="kpi" data-source="kpi_gestion" data-field="concluidas" data-row="0" data-fmt="int">—</span> concluidas</p></div>
-      
-      <div class="g-card" id="k-90"><p class="g-k-lab">Rezago mayor a 90 días</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="abiertas_90" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub"><span data-draw="kpi" data-source="kpi_gestion" data-field="pct_90" data-row="0" data-fmt="pct">—</span> de las abiertas</p></div>
-      <div class="g-card" id="k-anio"><p class="g-k-lab">Abiertas con más de un año</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="abiertas_365" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub"><span data-draw="kpi" data-source="kpi_gestion" data-field="pct_365" data-row="0" data-fmt="pct">—</span> de las abiertas</p></div>
-      <div class="g-card" id="k-sinmov"><p class="g-k-lab">Sin movimiento en 90 días</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="sin_mov_90" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub">sin respuesta registrada</p></div>
-      <div class="g-card" id="k-vencidos-g"><p class="g-k-lab">Pagos vencidos</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="vencidos" data-row="0" data-fmt="int" data-alert="1">—</span></p><p class="g-k-sub">sin comprobar</p></div>
+    <div class="g-block" id="g-metas">
+      <h2 class="g-h2">Avance contra metas</h2>
+      <p class="g-note"><span class="" data-draw="kpi" data-source="kpi_gestion" data-field="abiertas" data-row="0" data-fmt="int">—</span> solicitudes abiertas de <span class="" data-draw="kpi" data-source="kpi_gestion" data-field="total" data-row="0" data-fmt="int">—</span> registradas · <span class="" data-draw="kpi" data-source="kpi_gestion" data-field="pct_concluidas" data-row="0" data-fmt="pct">—</span> concluidas.</p>
+      <div class="g-kpis g-k4">
+        <div class="g-card" id="m-rezago"><p class="g-k-lab">Rezago mayor a 90 días</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="abiertas_90" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub">Meta: menos de 50</p><p class="g-chip" data-draw="meta" data-field="abiertas_90" data-target="49"></p></div>
+        <div class="g-card" id="m-resp"><p class="g-k-lab">Abiertas sin responsable</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="sin_resp_abiertas" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub">Meta: 0</p><p class="g-chip" data-draw="meta" data-field="sin_resp_abiertas" data-target="0"></p></div>
+        <div class="g-card" id="m-estatus"><p class="g-k-lab">Registros sin estatus</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="sin_estatus" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub">Meta: 0</p><p class="g-chip" data-draw="meta" data-field="sin_estatus" data-target="0"></p></div>
+        <div class="g-card" id="m-pagos"><p class="g-k-lab">Pagos vencidos sin comprobar</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="vencidos" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub">Meta: 0</p><p class="g-chip" data-draw="meta" data-field="vencidos" data-target="0"></p></div>
+      </div>
     </div>
-    <p class="g-note g-calidad" id="g-calidad">Calidad del registro: <span data-draw="kpi" data-source="kpi_gestion" data-field="sin_resp_abiertas" data-row="0" data-fmt="int">—</span> solicitudes abiertas sin responsable asignado · <span data-draw="kpi" data-source="kpi_gestion" data-field="sin_estatus" data-row="0" data-fmt="int">—</span> sin estatus · <span data-draw="kpi" data-source="kpi_gestion" data-field="abiertas_sin_fecha" data-row="0" data-fmt="int">—</span> sin fecha de solicitud.</p>
+
+    <div class="g-block" id="g-donde">
+      <h2 class="g-h2">Dónde se concentran los pendientes</h2>
+      <div class="g-kpis g-k3">
+        <div class="g-card" id="d-cip"><p class="g-k-lab">Centro turístico</p><p class="g-k-val g-k-txt"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="top_cip" data-row="0" data-fmt="text">—</span></p><p class="g-k-sub"><span class="" data-draw="kpi" data-source="kpi_gestion" data-field="top_cip_n" data-row="0" data-fmt="int">—</span> abiertas · <span class="" data-draw="kpi" data-source="kpi_gestion" data-field="top_cip_pct" data-row="0" data-fmt="pct">—</span> del total abierto</p></div>
+        <div class="g-card" id="d-tipo"><p class="g-k-lab">Tipo de trámite</p><p class="g-k-val g-k-txt"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="top_tipo" data-row="0" data-fmt="text">—</span></p><p class="g-k-sub"><span class="" data-draw="kpi" data-source="kpi_gestion" data-field="top_tipo_n" data-row="0" data-fmt="int">—</span> abiertas · <span class="" data-draw="kpi" data-source="kpi_gestion" data-field="top_tipo_pct" data-row="0" data-fmt="pct">—</span> del total abierto</p></div>
+        <div class="g-card" id="d-resp"><p class="g-k-lab">Responsable con más carga</p><p class="g-k-val g-k-txt"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="top_resp" data-row="0" data-fmt="text">—</span></p><p class="g-k-sub"><span class="" data-draw="kpi" data-source="kpi_gestion" data-field="top_resp_n" data-row="0" data-fmt="int">—</span> abiertas asignadas</p></div>
+      </div>
+    </div>
 
     <div class="g-grid2">
       <div class="g-block" id="g-por-cip">
@@ -703,6 +721,12 @@ dash.calc('kpi_gestion', {
       mediana_dias: (() => { const d = abiertas.map((r) => r.dias).filter((x) => x !== null).sort((x, y) => x - y); return d.length ? d[Math.floor(d.length / 2)] : null; })(),
       sin_mov_90: abiertas.filter((r) => { const f = r.fecha_ultima_respuesta || r.fecha_solicitud; return f && G.daysBetween(f, G.todayISO()) > 90; }).length,
       sin_resp_abiertas: abiertas.filter((r) => !r.responsable || /sin asignar/i.test(r.responsable)).length,
+      ...(() => {
+        const top = (key, split) => { const m = new Map(); abiertas.forEach((r) => (split ? G.personas(r[key]) : [r[key] || 'Sin dato']).forEach((k) => { if (/^sin asignar$/i.test(k)) return; m.set(k, (m.get(k) || 0) + 1); })); const e = [...m.entries()].sort((x, y) => y[1] - x[1])[0]; return e || [null, null]; };
+        const pc = (n) => abiertas.length && n !== null ? Math.round(n / abiertas.length * 100) : null;
+        const [c, cn] = top('cip'), [t, tn] = top('tipo'), [p, pn] = top('responsable', true);
+        return {top_cip: c, top_cip_n: cn, top_cip_pct: pc(cn), top_tipo: t, top_tipo_n: tn, top_tipo_pct: pc(tn), top_resp: p, top_resp_n: pn};
+      })(),
       pct_comprobados: pagos.length ? Math.round(pagos.filter((r) => r.estatus === 'Comprobado').length / pagos.length * 100) : null,
       pagos: pagos.length,
       monto_total: Math.round(d3.sum(pagos, (r) => r.monto) * 100) / 100,
@@ -817,6 +841,15 @@ dash.draw('kpi', (el) => {
   const v = rows[+(el.dataset.row || 0)]?.[el.dataset.field];
   el.textContent = G.fmt(v, el.dataset.fmt);
   if (el.dataset.alert) el.classList.toggle('g-bad', +v > 0);
+});
+
+dash.draw('meta', (el) => {
+  const g = dash.data('kpi_gestion');
+  if (g.status !== 'ok' || !g.data || !g.data.length) { el.textContent = ''; return; }
+  const v = +g.data[0][el.dataset.field], t = +el.dataset.target;
+  const ok = v <= t;
+  el.textContent = ok ? 'Cumple la meta' : 'Reducir ' + d3.format(',d')(v - t);
+  el.classList.toggle('g-chip-ok', ok); el.classList.toggle('g-chip-bad', !ok);
 });
 
 dash.draw('p_lider', (el) => {
