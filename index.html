@@ -2,11 +2,20 @@
 <html lang="es-MX">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdnjs.cloudflare.com 'sha256-fKJVEuXVy/21RZfJ2UodPqv90eX6HtP+onYK18JuU7g=' 'sha256-BGWN4NdkwC1Tp8ltrXFQgxME972HgkpXw8aSERa+p20=' 'sha256-/dH9X/YqyfSbPVwPjFmamKiOm2welZqTl05IxK6EWQM=' 'sha256-y9HJuN7baE1F3ps95RV3BpwQld3tFo6+zt8Uxcx6mlY=' 'sha256-hYXuogieBCrgBCiFHFH6r5GWq2Xa3BRqvatSbQjL9sE=' 'sha256-ga/Pn9OgfXLNRpZmIKnerBNfIKQvYk5McQhro9JWajg=' 'sha256-bOAnh63uiTgajgnhXPLww1ksIcKNKM2V0XWAnAqoXwY=' 'sha256-A3xjl9e9QQonC9GJLZ/u8YAzFt0N4OBh8RK3gg0XZIw=' 'sha256-1XXt8v7WsFtyHwJPthRuSbFV/iNeEWUxJiwKcs/MwXA='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; connect-src https://docs.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<script>
+// No permite que el tablero se muestre dentro de otro sitio (marco o iframe).
+if (window.top !== window.self) {
+  document.documentElement.style.display = 'none';
+  try { window.top.location.replace(window.location.href); } catch (e) { /* el sitio que lo incrusta lo impide; queda oculto */ }
+}
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tablero de seguimiento GPGP · FONATUR</title>
 <meta name="description" content="Tablero de seguimiento de la Gerencia de Planeación y Gestión de Proyectos (FONATUR): gestión de proyectos y planeación.">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js" integrity="sha512-vc58qvvBdrDR4etbxMdlTt4GBQk1qjvyORR2nrsPsFPyrs+/u5c3+1Ct6upOgdZoIl7eq6k3a1UPDSNAQi/32A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js" integrity="sha512-dfX5uYVXzyU8+KHqj8bjo7UkOdg18PaOtpa48djpNbZHwExddghZ+ZmzWT06R5v6NSk3ZUfsH6FNEDepLx9hPQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <style>
 /* Variables de diseño del tablero (antes las ponía la plataforma) */
 :root{
