@@ -393,7 +393,10 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
       </div>
       <div class="g-block" id="g-por-tipo">
         <h2 class="g-h2">Solicitudes por tipo de trámite</h2>
-        <p class="g-note">Abiertas frente al total por tipo.</p>
+        <ul class="g-legend">
+          <li><span class="g-sw" style="background:var(--g-guinda)"></span>Abiertas</li>
+          <li><span class="g-sw" style="background:var(--g-arena)"></span>Concluidas, suspendidas o canceladas</li>
+        </ul>
         <div class="g-chart dash-skeleton" data-draw="ch_tipo" data-source="sol_tipo"></div>
       </div>
     </div>
@@ -768,7 +771,7 @@ dash.calc('sol_tipo', {
     const m = d3.rollup(solicitudes, (v) => ({
       abiertas: v.filter(G.abierta).length,
       total: v.length
-    }), (r) => r.tipo || 'Otros');
+    }), (r) => r.tipo || 'Sin tipo de trámite');
     return [...m].map(([tipo, o]) => ({tipo, abiertas: o.abiertas, cerradas: o.total - o.abiertas, total: o.total})).sort((a, b) => b.total - a.total);
   }
 });
@@ -982,7 +985,7 @@ dash.draw('ch_tipo', (el) => {
       {field: 'abiertas', color: 'var(--g-guinda)'},
       {field: 'cerradas', color: 'var(--g-arena)'}
     ],
-    tip: (d) => [['Abiertas', G.fmt(d.abiertas, 'int')], ['Concluidas o suspendidas', G.fmt(d.cerradas, 'int')], ['Total', G.fmt(d.total, 'int')]]
+    tip: (d) => [['Abiertas', G.fmt(d.abiertas, 'int')], ['Concluidas, suspendidas o canceladas', G.fmt(d.cerradas, 'int')], ['Total', G.fmt(d.total, 'int')]]
   });
 });
 
