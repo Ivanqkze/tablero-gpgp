@@ -86,7 +86,7 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
 (function () {
   const DATA = {}, STATUS = {solicitudes: 'loading', pagos: 'loading', instrumentos: 'loading', estudios: 'loading'};
   const calcs = {}, draws = {}, ons = [], cache = new Map();
-  const DEF = {cip: [], responsable: [], estatus: []};
+  const DEF = {cip: [], anio: [], responsable: [], estatus: [], cip_pago: []};
   let params = {...DEF};
   function data(id) {
     if (id in STATUS) return {status: STATUS[id], data: STATUS[id] === 'ok' ? DATA[id] : [], message: STATUS[id] === 'error' ? 'No se pudo cargar' : null};
@@ -332,15 +332,22 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
 
   <!-- ===================== GESTIÓN DE PROYECTOS ===================== -->
   <section id="gestion" class="g-sec" role="tabpanel" aria-label="Gestión de proyectos">
-    <p class="g-lede" id="g-resumen">De <b class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="total" data-row="0" data-fmt="int">—</b> solicitudes registradas, <b class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="concluidas" data-row="0" data-fmt="int">—</b> están concluidas (<b class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="pct_concluidas" data-row="0" data-fmt="pct">—</b>), <b class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="abiertas" data-row="0" data-fmt="int">—</b> siguen abiertas y <b class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="suspendidas" data-row="0" data-fmt="int">—</b> están suspendidas. De las abiertas, <b class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="abiertas_90" data-row="0" data-fmt="int">—</b> llevan más de 90 días. En pagos de derechos hay <b class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="por_comprobar" data-row="0" data-fmt="int">—</b> por comprobar; de ellos, <b class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="vencidos" data-row="0" data-fmt="int" data-alert="1">—</b> ya pasaron su fecha límite.</p>
+    <p class="g-lede" id="g-resumen">De <b class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="total" data-row="0" data-fmt="int">—</b> solicitudes registradas, <b class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="concluidas" data-row="0" data-fmt="int">—</b> están concluidas (<b class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="pct_concluidas" data-row="0" data-fmt="pct">—</b>), <b class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="abiertas" data-row="0" data-fmt="int">—</b> siguen abiertas y <b class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="suspendidas" data-row="0" data-fmt="int">—</b> están suspendidas. De las abiertas, <b class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="abiertas_90" data-row="0" data-fmt="int">—</b> llevan más de 90 días. En pagos de derechos se registran <b class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="pagos" data-row="0" data-fmt="int">—</b> pagos por <b class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="monto_total" data-row="0" data-fmt="money">—</b>.</p>
 
     <div class="g-block" id="g-filtros">
       <div class="g-filters">
         <details class="g-ms" id="f-cip">
-          <summary><span class="g-ms-lab">CIP</span><span class="g-ms-val" data-draw="ms_lbl" data-param="cip" data-source="solicitudes pagos">—</span></summary>
+          <summary><span class="g-ms-lab">CIP</span><span class="g-ms-val" data-draw="ms_lbl" data-param="cip" data-source="solicitudes">—</span></summary>
           <div class="g-ms-pop">
             <div class="g-ms-acts"><span>Elige uno o varios</span><button type="button" class="g-ms-all" data-param="cip">Todos</button></div>
-            <div class="g-ms-list" role="group" aria-label="CIP" data-draw="ms_list" data-param="cip" data-source="solicitudes pagos"></div>
+            <div class="g-ms-list" role="group" aria-label="CIP" data-draw="ms_list" data-param="cip" data-source="solicitudes"></div>
+          </div>
+        </details>
+        <details class="g-ms" id="f-anio">
+          <summary><span class="g-ms-lab">Año</span><span class="g-ms-val" data-draw="ms_lbl" data-param="anio" data-source="solicitudes">—</span></summary>
+          <div class="g-ms-pop">
+            <div class="g-ms-acts"><span>Elige uno o varios</span><button type="button" class="g-ms-all" data-param="anio">Todos</button></div>
+            <div class="g-ms-list" role="group" aria-label="Año" data-draw="ms_list" data-param="anio" data-source="solicitudes"></div>
           </div>
         </details>
         <details class="g-ms" id="f-responsable">
@@ -368,7 +375,7 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
       <div class="g-card" id="k-90"><p class="g-k-lab">Rezagadas</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="abiertas_90" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub">de <span data-draw="kpi" data-source="kpi_gestion" data-field="abiertas" data-row="0" data-fmt="int">—</span> abiertas · +90 días</p></div>
       <div class="g-card" id="k-anio"><p class="g-k-lab">Más de un año</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="abiertas_365" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub">de <span data-draw="kpi" data-source="kpi_gestion" data-field="abiertas" data-row="0" data-fmt="int">—</span> abiertas</p></div>
       <div class="g-card" id="k-sinmov"><p class="g-k-lab">Sin respuesta</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="sin_mov_90" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub">de <span data-draw="kpi" data-source="kpi_gestion" data-field="abiertas" data-row="0" data-fmt="int">—</span> abiertas · 90 días</p></div>
-      <div class="g-card" id="k-vencidos-g"><p class="g-k-lab">Pagos vencidos</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="vencidos" data-row="0" data-fmt="int" data-alert="1">—</span></p><p class="g-k-sub">de <span data-draw="kpi" data-source="kpi_gestion" data-field="pagos" data-row="0" data-fmt="int">—</span> pagos registrados</p></div>
+      <div class="g-card" id="k-espera"><p class="g-k-lab">En espera de respuesta</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="en_espera" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub">de <span data-draw="kpi" data-source="kpi_gestion" data-field="abiertas" data-row="0" data-fmt="int">—</span> abiertas</p></div>
     </div>
     <p class="g-note g-calidad" id="g-calidad">Calidad del registro: <span data-draw="kpi" data-source="kpi_gestion" data-field="sin_resp_abiertas" data-row="0" data-fmt="int">—</span> solicitudes abiertas sin responsable asignado · <span data-draw="kpi" data-source="kpi_gestion" data-field="sin_estatus" data-row="0" data-fmt="int">—</span> sin estatus · <span data-draw="kpi" data-source="kpi_gestion" data-field="abiertas_sin_fecha" data-row="0" data-fmt="int">—</span> sin fecha de solicitud.</p>
 
@@ -378,6 +385,7 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
         <ul class="g-legend">
           <li><span class="g-sw" data-sw="Concluida"></span>Concluida</li>
           <li><span class="g-sw" data-sw="En proceso"></span>En proceso</li>
+          <li><span class="g-sw" data-sw="En espera de respuesta"></span>En espera de respuesta</li>
           <li><span class="g-sw" data-sw="Sin estatus"></span>Sin estatus</li>
           <li><span class="g-sw" data-sw="Suspendida"></span>Suspendida</li>
         </ul>
@@ -413,34 +421,48 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
 
     <div class="g-block" id="g-pagos">
       <h2 class="g-h2">Pagos de derechos</h2>
+      <div class="g-filters">
+        <details class="g-ms" id="f-cip-pago">
+          <summary><span class="g-ms-lab">CIP de los pagos</span><span class="g-ms-val" data-draw="ms_lbl" data-param="cip_pago" data-source="pagos">—</span></summary>
+          <div class="g-ms-pop">
+            <div class="g-ms-acts"><span>Elige uno o varios</span><button type="button" class="g-ms-all" data-param="cip_pago">Todos</button></div>
+            <div class="g-ms-list" role="group" aria-label="CIP de los pagos" data-draw="ms_list" data-param="cip_pago" data-source="pagos"></div>
+          </div>
+        </details>
+      </div>
       <div class="g-kpis">
         <div class="g-card" id="k-monto"><p class="g-k-lab">Monto pagado</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="monto_total" data-row="0" data-fmt="moneyShort">—</span></p><p class="g-k-sub"><span data-draw="kpi" data-source="kpi_gestion" data-field="pagos" data-row="0" data-fmt="int">—</span> pagos registrados</p></div>
-        <div class="g-card" id="k-comprobados"><p class="g-k-lab">Ciclo de comprobación cerrado</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="pct_comprobados" data-row="0" data-fmt="pct">—</span></p><p class="g-k-sub"><span data-draw="kpi" data-source="kpi_gestion" data-field="comprobados" data-row="0" data-fmt="int">—</span> de <span data-draw="kpi" data-source="kpi_gestion" data-field="pagos" data-row="0" data-fmt="int">—</span> pagos con acuse</p></div>
-        <div class="g-card" id="k-acuse"><p class="g-k-lab">Pendientes de acuse</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="acuse_pendiente" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub">comprobación entregada</p></div>
-        <div class="g-card" id="k-vencidos"><p class="g-k-lab">Vencidos sin comprobar</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="vencidos" data-row="0" data-fmt="int" data-alert="1">—</span></p><p class="g-k-sub">fecha límite rebasada</p></div>
+        <div class="g-card" id="k-max"><p class="g-k-lab">Pago más alto</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="monto_max" data-row="0" data-fmt="moneyShort">—</span></p><p class="g-k-sub"><span data-draw="kpi" data-source="kpi_gestion" data-field="cip_max" data-row="0">—</span></p></div>
+        <div class="g-card" id="k-prom"><p class="g-k-lab">Costo promedio por pago</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="monto_prom" data-row="0" data-fmt="moneyShort">—</span></p><p class="g-k-sub">con el filtro de CIP</p></div>
       </div>
       <div class="g-grid2">
+        <div class="g-block" id="g-costo-cip">
+          <h2 class="g-h2">Costo por CIP</h2>
+          <p class="g-note">Monto pagado en cada CIP, de mayor a menor.</p>
+          <div class="g-chart dash-skeleton" data-draw="ch_costo_cip" data-source="pag_cip"></div>
+        </div>
         <div class="g-block" id="g-pagos-mes">
           <h2 class="g-h2">Pagos solicitados por mes</h2>
           <p class="g-note">Número de pagos por mes.</p>
           <div class="g-chart dash-skeleton" data-draw="ch_mes" data-source="pag_mes"></div>
         </div>
-        <div class="g-block" id="g-pagos-pend">
-          <h2 class="g-h2">Pagos por comprobar</h2>
-          <p class="g-note">Por fecha límite de comprobación.</p>
-          <div class="g-scroll">
-            <table class="g-table g-cards" data-source="pag_pend" data-row-key="id">
-              <thead><tr>
-                <th data-field="id">Folio</th>
-                <th data-field="cip">CIP</th>
-                <th data-field="tramite">Trámite</th>
-                <th data-field="monto" class="g-num">Monto</th>
-                <th data-field="fecha_max_comprobacion">Fecha límite</th>
-                <th data-field="dias_vencido" class="g-num">Días vencido</th>
-              </tr></thead>
-              <tbody data-draw="tb_pagos"></tbody>
-            </table>
-          </div>
+      </div>
+      <div class="g-block" id="g-pagos-tabla">
+        <h2 class="g-h2">Costos registrados, de mayor a menor</h2>
+        <div class="g-scroll">
+          <table class="g-table g-cards" data-source="pag_costos" data-row-key="id">
+            <thead><tr>
+              <th data-field="oficio_antecedente">Oficio</th>
+              <th data-field="cip">CIP</th>
+              <th data-field="lote">Lote o predio</th>
+              <th data-field="tramite">Trámite</th>
+              <th data-field="acreedor">Acreedor</th>
+              <th data-field="fecha_pago">Fecha de pago</th>
+              <th data-field="estatus">Estatus</th>
+              <th data-field="monto" class="g-num">Monto</th>
+            </tr></thead>
+            <tbody data-draw="tb_pagos"></tbody>
+          </table>
         </div>
       </div>
     </div>
@@ -576,8 +598,8 @@ window.G = (() => {
   // Estatus: los que no son Concluida, Suspendida o Cancelada(o) cuentan como abiertos
   G.CERRADOS = ['Concluida', 'Suspendida', 'Cancelada', 'Cancelado'];
   G.abierta = (r) => !G.CERRADOS.includes(r.estatus);
-  G.grupo = (r) => r.estatus === 'Concluida' ? 'Concluida' : (r.estatus === 'Suspendida' || /^cancelad/i.test(r.estatus)) ? 'Suspendida' : r.estatus === 'Sin estatus' ? 'Sin estatus' : 'En proceso';
-  G.statusColor = (s) => ({'Concluida': 'var(--g-verde)', 'En proceso': 'var(--g-dorado)', 'Sin estatus': 'var(--g-gris)', 'Suspendida': 'var(--g-guinda)'}[s] || (/^cancelad/i.test(s || '') ? 'var(--g-guinda)' : s ? 'var(--g-dorado)' : 'var(--g-gris)'));
+  G.grupo = (r) => r.estatus === 'Concluida' ? 'Concluida' : r.estatus === 'En espera de respuesta' ? 'En espera de respuesta' : (r.estatus === 'Suspendida' || /^cancelad/i.test(r.estatus)) ? 'Suspendida' : r.estatus === 'Sin estatus' ? 'Sin estatus' : 'En proceso';
+  G.statusColor = (s) => ({'Concluida': 'var(--g-verde)', 'En proceso': 'var(--g-dorado)', 'En espera de respuesta': 'var(--g-arena)', 'Sin estatus': 'var(--g-gris)', 'Suspendida': 'var(--g-guinda)'}[s] || (/^cancelad/i.test(s || '') ? 'var(--g-guinda)' : s ? 'var(--g-dorado)' : 'var(--g-gris)'));
   G.semColor = (s) => ({'Avanza': 'var(--g-verde)', 'Requiere gestión': 'var(--g-dorado)', 'Detenido': 'var(--g-rojo)'}[s] || 'var(--g-gris)');
   G.td = (tr, text, cls) => { const td = tr.insertCell(); if (cls) td.className = cls; td.textContent = (text === null || text === undefined || text === '') ? '—' : String(text); return td; };
   G.msgRow = (tb, cols, text) => { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = cols; td.className = 'g-note'; td.textContent = text; };
@@ -609,7 +631,8 @@ window.G = (() => {
     const avail = W * 0.42;
     const labels = rows.map((r) => { let t = String(r[o.key]); if (len(t) <= avail) return t; while (t.length > 3) { t = t.slice(0, -1); if (len(t + '…') <= avail) return t + '…'; } return t; });
     const maxL = d3.max(labels, len) || 0;
-    const valW = len(d3.format(',d')(d3.max(rows, o.total) || 0));
+    const fv = o.fmt || d3.format(',d');
+    const valW = len(fv(d3.max(rows, o.total) || 0));
     meas.remove();
     const left = maxL + 10, right = valW + 10;
     const x = d3.scaleLinear().domain([0, d3.max(rows, o.total) || 1]).range([0, Math.max(20, W - left - right)]);
@@ -621,7 +644,7 @@ window.G = (() => {
       let acc = 0; const gg = d3.select(this);
       o.series.forEach((s) => { const v = +d[s.field] || 0; if (!v) return; gg.append('rect').attr('x', left + x(acc)).attr('y', 0).attr('height', rowH).attr('width', Math.max(1, x(acc + v) - x(acc))).style('fill', s.color); acc += v; });
     });
-    g.append('text').attr('class', 'g-val').attr('x', (d) => left + x(o.total(d)) + 6).attr('y', rowH / 2).attr('dy', '0.35em').text((d) => d3.format(',d')(o.total(d)));
+    g.append('text').attr('class', 'g-val').attr('x', (d) => left + x(o.total(d)) + 6).attr('y', rowH / 2).attr('dy', '0.35em').text((d) => fv(o.total(d)));
     g.on('mousemove', (ev, d) => G.tipShow(tip, el, ev, String(d[o.key]), o.tip(d))).on('mouseleave', () => { tip.style.display = 'none'; });
   };
 
@@ -656,23 +679,23 @@ dash.calc('sol_f', {
   description: 'Solicitudes del CIP, responsable y estatus elegidos, con los días transcurridos desde la fecha de solicitud hasta hoy.',
   fn: (solicitudes) => {
     const p = dash.params();
-    const cips = G.toList(p.cip), estatus = G.toList(p.estatus), resp = G.toList(p.responsable);
+    const cips = G.toList(p.cip), estatus = G.toList(p.estatus), resp = G.toList(p.responsable), anios = G.toList(p.anio);
     const hoy = G.todayISO();
     return solicitudes
-      .filter((r) => (!cips.length || cips.includes(r.cip)) && (!estatus.length || estatus.includes(r.estatus)) && (!resp.length || G.personas(r.responsable).some((x) => resp.includes(x))))
+      .filter((r) => (!cips.length || cips.includes(r.cip)) && (!anios.length || anios.includes(r.anio)) && (!estatus.length || estatus.includes(r.estatus)) && (!resp.length || G.personas(r.responsable).some((x) => resp.includes(x))))
       .map((r) => ({...r, dias: r.fecha_solicitud ? G.daysBetween(r.fecha_solicitud, hoy) : null}));
   }
 });
 
 dash.calc('pag_f', {
   inputs: ['pagos'],
-  title: 'Pagos con el filtro de CIP',
-  description: 'Pagos del CIP elegido. Vencido: sigue por comprobar y su fecha máxima de comprobación ya pasó.',
+  title: 'Pagos con el filtro de CIP de los pagos',
+  description: 'Pagos de los CIP elegidos en el filtro de la sección de pagos.',
   fn: (pagos) => {
     const p = dash.params();
     const hoy = G.todayISO();
     return pagos
-      .filter((r) => { const cips = G.toList(p.cip); return !cips.length || cips.includes(r.cip); })
+      .filter((r) => { const cips = G.toList(p.cip_pago); return !cips.length || cips.includes(r.cip); })
       .map((r) => {
         const vencido = r.estatus === 'Por comprobar' && !!r.fecha_max_comprobacion && r.fecha_max_comprobacion < hoy;
         return {...r, monto: +r.monto || 0, vencido, dias_vencido: vencido ? G.daysBetween(r.fecha_max_comprobacion, hoy) : 0};
@@ -706,14 +729,15 @@ dash.calc('kpi_gestion', {
       mediana_dias: (() => { const d = abiertas.map((r) => r.dias).filter((x) => x !== null).sort((x, y) => x - y); return d.length ? d[Math.floor(d.length / 2)] : null; })(),
       sin_mov_90: abiertas.filter((r) => { const f = r.fecha_ultima_respuesta || r.fecha_solicitud; return f && G.daysBetween(f, G.todayISO()) > 90; }).length,
       sin_resp_abiertas: abiertas.filter((r) => !r.responsable || /sin asignar/i.test(r.responsable)).length,
-      pct_comprobados: pagos.length ? Math.round(pagos.filter((r) => r.estatus === 'Comprobado').length / pagos.length * 100) : null,
       pagos: pagos.length,
       monto_total: Math.round(d3.sum(pagos, (r) => r.monto) * 100) / 100,
-      comprobados: pagos.filter((r) => r.estatus === 'Comprobado').length,
-      acuse_pendiente: pagos.filter((r) => r.estatus === 'Comprobación entregada').length,
       por_comprobar: porComprobar.length,
       monto_por_comprobar: Math.round(d3.sum(porComprobar, (r) => r.monto) * 100) / 100,
-      vencidos: pagos.filter((r) => r.vencido).length
+      vencidos: pagos.filter((r) => r.vencido).length,
+      en_espera: n((r) => r.estatus === 'En espera de respuesta'),
+      monto_max: pagos.length ? d3.max(pagos, (r) => r.monto) : null,
+      cip_max: (() => { const t = pagos.slice().sort((a, b) => b.monto - a.monto)[0]; return t ? (t.cip || 'Sin CIP') + ' · ' + (t.tramite || 'Sin trámite') : '—'; })(),
+      monto_prom: pagos.length ? Math.round(d3.mean(pagos, (r) => r.monto) * 100) / 100 : null
     }];
   }
 });
@@ -726,6 +750,7 @@ dash.calc('sol_cip', {
     const m = d3.rollup(solicitudes, (v) => ({
       concluida: v.filter((r) => r.estatus === 'Concluida').length,
       en_proceso: v.filter((r) => G.grupo(r) === 'En proceso').length,
+      en_espera: v.filter((r) => G.grupo(r) === 'En espera de respuesta').length,
       sin_estatus: v.filter((r) => r.estatus === 'Sin estatus').length,
       suspendida: v.filter((r) => G.grupo(r) === 'Suspendida').length,
       total: v.length
@@ -778,13 +803,19 @@ dash.calc('abiertas', {
     .sort((a, b) => (b.dias ?? -1) - (a.dias ?? -1))
 });
 
-dash.calc('pag_pend', {
+dash.calc('pag_costos', {
   inputs: ['pag_f'],
-  title: 'Pagos por comprobar',
-  description: 'Pagos que siguen por comprobar, ordenados por fecha máxima de comprobación.',
-  fn: (pagos) => pagos
-    .filter((r) => r.estatus === 'Por comprobar')
-    .sort((a, b) => String(a.fecha_max_comprobacion || '9999').localeCompare(String(b.fecha_max_comprobacion || '9999')))
+  title: 'Costos registrados, de mayor a menor',
+  description: 'Todos los pagos del filtro de CIP de los pagos, ordenados por monto de mayor a menor.',
+  fn: (pagos) => pagos.slice().sort((a, b) => b.monto - a.monto)
+});
+
+dash.calc('pag_cip', {
+  inputs: ['pag_f'],
+  title: 'Costo por CIP',
+  description: 'Suma del monto pagado y número de pagos de cada CIP, de mayor a menor monto.',
+  fn: (pagos) => [...d3.rollup(pagos, (v) => ({monto: Math.round(d3.sum(v, (r) => r.monto) * 100) / 100, n: v.length}), (r) => r.cip || 'Sin CIP')]
+    .map(([cip, o]) => ({cip, ...o})).sort((a, b) => b.monto - a.monto)
 });
 
 dash.calc('kpi_plan', {
@@ -842,19 +873,25 @@ dash.draw('p_lider_etapa', (el) => {
 G.opciones = (param) => {
   const s = dash.data('solicitudes'), p = dash.data('pagos');
   const S = s.status === 'ok' ? s.data : [];
-  const loading = s.status === 'loading' || (param === 'cip' && p.status === 'loading');
+  const loading = s.status === 'loading' || (param === 'cip_pago' && p.status === 'loading');
   const cuenta = new Map();
   const add = (k) => { if (k) cuenta.set(k, (cuenta.get(k) || 0) + 1); };
   if (param === 'cip') {
     S.forEach((r) => add(r.cip));
-    (p.status === 'ok' ? p.data : []).forEach((r) => { if (r.cip && !cuenta.has(r.cip)) cuenta.set(r.cip, 0); });
+  } else if (param === 'cip_pago') {
+    (p.status === 'ok' ? p.data : []).forEach((r) => add(r.cip));
+  } else if (param === 'anio') {
+    S.forEach((r) => add(r.anio));
   } else if (param === 'responsable') {
     S.forEach((r) => G.personas(r.responsable).forEach(add));
   } else {
     S.forEach((r) => add(r.estatus));
   }
   let list = [...cuenta.keys()];
-  if (param === 'estatus') {
+  if (param === 'estatus' && S.length && !cuenta.has('En espera de respuesta')) cuenta.set('En espera de respuesta', 0);
+  if (param === 'anio') {
+    list.sort((a, b) => (a === 'Sin año') - (b === 'Sin año') || b.localeCompare(a));
+  } else if (param === 'estatus') {
     const orden = ['Sin iniciar', 'En proceso', 'En espera de respuesta', 'Pendiente de pago', 'Pendiente de documentación', 'En firma', 'Sin estatus', 'Concluida', 'Suspendida', 'Cancelada'];
     list = [...orden.filter((x) => cuenta.has(x)), ...list.filter((x) => !orden.includes(x))];
   } else {
@@ -925,10 +962,11 @@ dash.draw('ch_cip', (el) => {
     series: [
       {field: 'concluida', color: G.statusColor('Concluida')},
       {field: 'en_proceso', color: G.statusColor('En proceso')},
+      {field: 'en_espera', color: G.statusColor('En espera de respuesta')},
       {field: 'sin_estatus', color: G.statusColor('Sin estatus')},
       {field: 'suspendida', color: G.statusColor('Suspendida')}
     ],
-    tip: (d) => [['Concluidas', G.fmt(d.concluida, 'int')], ['En proceso', G.fmt(d.en_proceso, 'int')], ['Sin estatus', G.fmt(d.sin_estatus, 'int')], ['Suspendidas', G.fmt(d.suspendida, 'int')], ['Total', G.fmt(d.total, 'int')]]
+    tip: (d) => [['Concluidas', G.fmt(d.concluida, 'int')], ['En proceso', G.fmt(d.en_proceso, 'int')], ['En espera de respuesta', G.fmt(d.en_espera, 'int')], ['Sin estatus', G.fmt(d.sin_estatus, 'int')], ['Suspendidas', G.fmt(d.suspendida, 'int')], ['Total', G.fmt(d.total, 'int')]]
   });
 });
 
@@ -944,6 +982,18 @@ dash.draw('ch_tipo', (el) => {
       {field: 'cerradas', color: 'var(--g-arena)'}
     ],
     tip: (d) => [['Abiertas', G.fmt(d.abiertas, 'int')], ['Concluidas o suspendidas', G.fmt(d.cerradas, 'int')], ['Total', G.fmt(d.total, 'int')]]
+  });
+});
+
+dash.draw('ch_costo_cip', (el) => {
+  const g = dash.data('pag_cip');
+  el.classList.toggle('dash-skeleton', g.status === 'loading');
+  if (g.status !== 'ok') { el.replaceChildren(); if (g.status !== 'loading') G.empty(el, G.statusMsg(g.status)); return; }
+  G.hbars(el, g.data || [], {
+    key: 'cip', aria: 'Barras horizontales con el monto pagado en cada CIP, de mayor a menor.',
+    total: (d) => d.monto, fmt: (v) => G.moneyShort(+v),
+    series: [{field: 'monto', color: 'var(--g-guinda)'}],
+    tip: (d) => [['Monto', G.fmt(d.monto, 'money')], ['Pagos', G.fmt(d.n, 'int')]]
   });
 });
 
@@ -987,21 +1037,22 @@ dash.draw('tb_abiertas', (tb) => {
 });
 
 dash.draw('tb_pagos', (tb) => {
-  const g = dash.data('pag_pend');
+  const g = dash.data('pag_costos');
   tb.replaceChildren();
-  if (g.status !== 'ok') { G.msgRow(tb, 6, G.statusMsg(g.status)); return; }
+  if (g.status !== 'ok') { G.msgRow(tb, 8, G.statusMsg(g.status)); return; }
   const rows = g.data || [];
-  if (!rows.length) { G.msgRow(tb, 6, 'No hay pagos por comprobar con estos filtros.'); return; }
+  if (!rows.length) { G.msgRow(tb, 8, 'No hay pagos con este filtro.'); return; }
   rows.forEach((r) => {
     const tr = tb.insertRow();
     tr.setAttribute('data-key', encodeURIComponent(r.id));
-    G.td(tr, r.id, 'g-nw g-strong');
+    G.td(tr, r.oficio_antecedente, 'g-nw g-strong');
     G.td(tr, r.cip, 'g-nw');
+    const l = tr.insertCell(); const ld = document.createElement('div'); ld.className = 'g-clamp'; ld.textContent = r.lote || '—'; ld.title = r.lote || ''; l.append(ld);
     G.td(tr, r.tramite);
-    G.td(tr, G.fmt(r.monto, 'money'), 'g-num');
-    G.td(tr, G.fmtDate(r.fecha_max_comprobacion), 'g-nw');
-    const v = G.td(tr, String(r.dias_vencido), 'g-num');
-    if (r.dias_vencido > 0) v.classList.add('g-bad');
+    G.td(tr, r.acreedor);
+    G.td(tr, r.fecha_pago ? G.fmtDate(r.fecha_pago) : 'Sin fecha', 'g-nw');
+    G.td(tr, r.estatus);
+    G.td(tr, G.fmt(r.monto, 'money'), 'g-num g-strong');
   });
 });
 
@@ -1186,7 +1237,8 @@ dash.draw('tb_est', (tb) => {
       const of = txt(r['Oficio de solicitud']);
       if (!of && !txt(r['Asunto']) && !txt(r['Lote o predio'])) return;
       sol.push({
-        id: (of || 'Sin oficio') + ' · fila ' + (i + 2), fuente: null, fecha_solicitud: fecha(r['Fecha del oficio']), cip: txt(r['CIP']),
+        id: (of || 'Sin oficio') + (txt(r['Identificador']) ? ' · ' + txt(r['Identificador']) : ' · fila ' + (i + 2)), identificador: txt(r['Identificador']),
+        anio: txt(r['Año']) || (fecha(r['Fecha del oficio']) || '').slice(0, 4) || 'Sin año', fuente: null, fecha_solicitud: fecha(r['Fecha del oficio']), cip: txt(r['CIP']),
         area_solicitante: txt(r['Área solicitante']), oficio_solicitud: of, tipo: txt(r['Tipo de trámite']),
         asunto: txt(r['Asunto']), lote: txt(r['Lote o predio']), responsable: txt(r['Responsable']), documento: null,
         oficios_respuesta: txt(r['Oficio(s) de respuesta']), fecha_ultima_respuesta: fecha(r['Fecha de última respuesta']),
