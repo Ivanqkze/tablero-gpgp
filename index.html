@@ -72,7 +72,7 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
   #dash-root .g-pipe tbody{display:block}
   #dash-root .g-pipe tr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:10px 8px;border-bottom:1px solid var(--color-border-line)}
   #dash-root .g-pipe td{border:0;padding:2px 4px}
-  #dash-root .g-pipe td:nth-child(1),#dash-root .g-pipe td:nth-child(2),#dash-root .g-pipe td:last-child{grid-column:1/-1;min-width:0 !important}
+  #dash-root .g-pipe td:nth-child(1),#dash-root .g-pipe td:nth-child(2),#dash-root .g-pipe td:nth-child(3),#dash-root .g-pipe td:last-child{grid-column:1/-1;min-width:0 !important}
   #dash-root .g-pipe td.g-st{height:34px;min-width:0}
   #dash-root .g-pipe .g-step{height:34px}
   #dash-root .g-foot-in{padding:24px 16px}
@@ -501,6 +501,7 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
           <thead><tr>
             <th data-field="cip">CIP</th>
             <th data-field="instrumento">Instrumento</th>
+            <th data-field="responsable">Responsable</th>
             <th class="g-stage">Elaboración</th>
             <th class="g-stage">Consulta pública</th>
             <th class="g-stage">Consejo de Desarrollo Urbano municipal</th>
@@ -539,6 +540,7 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
           <thead><tr>
             <th data-field="cip">CIP</th>
             <th data-field="estudio">Estudio</th>
+            <th data-field="responsable">Responsable</th>
             <th data-field="estado">Estado</th>
             <th data-field="anio" class="g-num">Año</th>
             <th data-field="avance_pct" class="g-num">Avance</th>
@@ -1064,12 +1066,13 @@ dash.draw('tb_pipe', (tb) => {
   const g = dash.data('instrumentos');
   tb.replaceChildren();
   tb.style.setProperty('--g-done', 'var(--g-guinda-osc)');
-  if (g.status !== 'ok') { G.msgRow(tb, 10, G.statusMsg(g.status)); return; }
+  if (g.status !== 'ok') { G.msgRow(tb, 11, G.statusMsg(g.status)); return; }
   g.data.forEach((r) => {
     const tr = tb.insertRow();
     tr.setAttribute('data-key', encodeURIComponent(r.id));
     G.td(tr, r.cip, 'g-nw g-strong');
     const ti = G.td(tr, r.instrumento); ti.style.minWidth = '190px';
+    G.td(tr, r.responsable || 'Sin asignar', 'g-nw');
     const e = +r.etapa_actual;
     for (let i = 1; i <= 7; i++) {
       const td = tr.insertCell(); td.className = 'g-st';
@@ -1106,12 +1109,13 @@ dash.draw('tb_est', (tb) => {
   const g = dash.data('estudios');
   tb.replaceChildren();
   const color = {'Concluido': 'var(--g-verde)', 'En ejecución': 'var(--g-dorado)', 'Programado': 'var(--g-gris)'};
-  if (g.status !== 'ok') { G.msgRow(tb, 7, G.statusMsg(g.status)); return; }
+  if (g.status !== 'ok') { G.msgRow(tb, 8, G.statusMsg(g.status)); return; }
   g.data.forEach((r) => {
     const tr = tb.insertRow();
     tr.setAttribute('data-key', encodeURIComponent(r.id));
     G.td(tr, r.cip, 'g-nw g-strong');
     const ti = G.td(tr, r.estudio); ti.style.minWidth = '220px';
+    G.td(tr, r.responsable || 'Sin asignar', 'g-nw');
     G.pill(tr.insertCell(), r.estado, color[r.estado] || 'var(--g-gris)');
     G.td(tr, r.anio, 'g-num');
     const av = tr.insertCell(); av.className = 'g-num';
@@ -1307,7 +1311,8 @@ dash.draw('tb_est', (tb) => {
         est.push({
           id: folio, cip: txt(r['CIP']), estudio: txt(r['Nombre']), estado: txt(r['Estado']), anio: entero(r['Año']),
           avance_pct: porcentaje(r['Avance (%)']) ?? 0, situacion: txt(r['Situación']), proxima_accion: txt(r['Siguientes pasos']),
-          monto_referencia: numero(r['Monto de referencia']), fecha_corte: fecha(r['Fecha de actualización']) || fecha(r['Fecha de corte'])
+          monto_referencia: numero(r['Monto de referencia']), fecha_corte: fecha(r['Fecha de actualización']) || fecha(r['Fecha de corte']),
+          responsable: txt(r['Responsable'])
         });
       } else {
         const nEtapa = etapaNum(r['Etapa actual']) ?? etapaNum(r['Etapa actual (1-7)']);
@@ -1315,7 +1320,7 @@ dash.draw('tb_est', (tb) => {
           id: folio, cip: txt(r['CIP']), municipio: txt(r['Municipio']), instrumento: txt(r['Nombre']), grupo: txt(r['Estado']),
           etapa_actual: nEtapa ?? 0, etapa_nombre: txt(r['Nombre de la etapa']) || (nEtapa ? ETAPAS[nEtapa - 1] : null), semaforo: txt(r['Semáforo']),
           situacion: txt(r['Situación']), proxima_accion: txt(r['Siguientes pasos']), monto_referencia: numero(r['Monto de referencia']),
-          fecha_corte: fecha(r['Fecha de actualización']) || fecha(r['Fecha de corte'])
+          fecha_corte: fecha(r['Fecha de actualización']) || fecha(r['Fecha de corte']), responsable: txt(r['Responsable'])
         });
       }
     });
