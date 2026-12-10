@@ -2,7 +2,7 @@
 <html lang="es-MX">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdnjs.cloudflare.com 'sha256-fKJVEuXVy/21RZfJ2UodPqv90eX6HtP+onYK18JuU7g=' 'sha256-BGWN4NdkwC1Tp8ltrXFQgxME972HgkpXw8aSERa+p20=' 'sha256-/dH9X/YqyfSbPVwPjFmamKiOm2welZqTl05IxK6EWQM=' 'sha256-y9HJuN7baE1F3ps95RV3BpwQld3tFo6+zt8Uxcx6mlY=' 'sha256-hYXuogieBCrgBCiFHFH6r5GWq2Xa3BRqvatSbQjL9sE=' 'sha256-ga/Pn9OgfXLNRpZmIKnerBNfIKQvYk5McQhro9JWajg=' 'sha256-bOAnh63uiTgajgnhXPLww1ksIcKNKM2V0XWAnAqoXwY=' 'sha256-A3xjl9e9QQonC9GJLZ/u8YAzFt0N4OBh8RK3gg0XZIw=' 'sha256-1XXt8v7WsFtyHwJPthRuSbFV/iNeEWUxJiwKcs/MwXA='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; connect-src https://docs.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdnjs.cloudflare.com 'sha256-fKJVEuXVy/21RZfJ2UodPqv90eX6HtP+onYK18JuU7g=' 'sha256-lD9w/Tz315wzoOB5MYeog+IoqECW/Y6Jraqqom5t9mE=' 'sha256-/dH9X/YqyfSbPVwPjFmamKiOm2welZqTl05IxK6EWQM=' 'sha256-y9HJuN7baE1F3ps95RV3BpwQld3tFo6+zt8Uxcx6mlY=' 'sha256-vozN3fT6OYlTel/UYhqHx+whAjt4l6AEz6uQ+iopq4g=' 'sha256-ga/Pn9OgfXLNRpZmIKnerBNfIKQvYk5McQhro9JWajg=' 'sha256-bOAnh63uiTgajgnhXPLww1ksIcKNKM2V0XWAnAqoXwY=' 'sha256-6ra6B3VKZ6kq3YyzohNgDACVeXuwwCVejauVYkzpEiE=' 'sha256-KPQt0owHW3I2KN2b720SrvNMWJx3GQSSyjzAUPkbLA0=' 'sha256-nmboNlgb79FJngwa2MB4NC/dEVv4wpLXr4GmCrT58GY='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; connect-src https://docs.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <script>
 // No permite que el tablero se muestre dentro de otro sitio (marco o iframe).
@@ -95,7 +95,7 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
 (function () {
   const DATA = {}, STATUS = {solicitudes: 'loading', pagos: 'loading', instrumentos: 'loading', estudios: 'loading'};
   const calcs = {}, draws = {}, ons = [], cache = new Map();
-  const DEF = {cip: [], anio: [], responsable: [], estatus: [], cip_pago: []};
+  const DEF = {cip: [], anio: [], responsable: [], estatus: [], cip_pago: [], cip_doc: []};
   let params = {...DEF};
   function data(id) {
     if (id in STATUS) return {status: STATUS[id], data: STATUS[id] === 'ok' ? DATA[id] : [], message: STATUS[id] === 'error' ? 'No se pudo cargar' : null};
@@ -324,6 +324,7 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
     <nav class="g-gob-sub" role="tablist" id="pestanas" aria-label="Secciones del tablero">
       <button type="button" role="tab" class="g-tab" data-tab="gestion" aria-controls="gestion" aria-selected="true">Gestión de proyectos</button>
       <button type="button" role="tab" class="g-tab" data-tab="planeacion" aria-controls="planeacion" aria-selected="false" tabindex="-1">Planeación</button>
+      <button type="button" role="tab" class="g-tab" data-tab="documentos" aria-controls="documentos" aria-selected="false" tabindex="-1">Documentos y acuses</button>
     </nav>
   </header>
 
@@ -561,6 +562,99 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
       </div>
     </div>
 
+  </section>
+
+  <!-- ===================== DOCUMENTOS Y ACUSES ===================== -->
+  <section id="documentos" class="g-sec" role="tabpanel" aria-label="Documentos y acuses" hidden>
+    <p class="g-lede" id="d-resumen">De <b class="dash-skeleton" data-draw="kpi" data-source="kpi_doc" data-field="docs" data-row="0" data-fmt="int">—</b> documentos solicitados para <b class="dash-skeleton" data-draw="kpi" data-source="kpi_doc" data-field="lotes" data-row="0" data-fmt="int">—</b> lotes, <b class="dash-skeleton" data-draw="kpi" data-source="kpi_doc" data-field="entregados" data-row="0" data-fmt="int">—</b> ya se entregaron. Hay <b class="dash-skeleton" data-draw="kpi" data-source="kpi_doc" data-field="acuse_pend" data-row="0" data-fmt="int">—</b> oficios sin acuse.</p>
+
+    <div class="g-block" id="d-filtros">
+      <div class="g-filters">
+        <details class="g-ms" id="f-cip-doc">
+          <summary><span class="g-ms-lab">CIP</span><span class="g-ms-val" data-draw="ms_lbl" data-param="cip_doc" data-source="documentos">—</span></summary>
+          <div class="g-ms-pop">
+            <div class="g-ms-acts"><span>Elige uno o varios</span><button type="button" class="g-ms-all" data-param="cip_doc">Todos</button></div>
+            <div class="g-ms-list" role="group" aria-label="CIP" data-draw="ms_list" data-param="cip_doc" data-source="documentos"></div>
+          </div>
+        </details>
+      </div>
+      <p class="g-note">Por ahora solo hay información de Ixtapa. Los demás CIP aparecerán cuando se capturen en las hojas "Avance por documento" y "Acuses de oficios".</p>
+    </div>
+
+    <div class="g-kpis" id="d-indicadores">
+      <div class="g-card"><p class="g-k-lab">Documentos entregados</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_doc" data-field="entregados" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub">de <span data-draw="kpi" data-source="kpi_doc" data-field="docs" data-row="0" data-fmt="int">—</span> solicitados</p></div>
+      <div class="g-card"><p class="g-k-lab">En espera de terceros</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_doc" data-field="espera" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub">Delegación, Ayuntamiento u otros</p></div>
+      <div class="g-card"><p class="g-k-lab">Oficios por emitir</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_doc" data-field="por_emitir" data-row="0" data-fmt="int" data-alert="1">—</span></p><p class="g-k-sub">pendientes de la GPGP</p></div>
+      <div class="g-card"><p class="g-k-lab">Por confirmar</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_doc" data-field="por_confirmar" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub">esperan definición de FONATUR</p></div>
+      <div class="g-card"><p class="g-k-lab">Costo estimado</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_doc" data-field="costo_estimado" data-row="0" data-fmt="moneyShort">—</span></p><p class="g-k-sub">cotizaciones y costos por pagar</p></div>
+      <div class="g-card"><p class="g-k-lab">Oficios sin acuse</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_doc" data-field="acuse_pend" data-row="0" data-fmt="int" data-alert="1">—</span></p><p class="g-k-sub">el más antiguo, <span data-draw="kpi" data-source="kpi_doc" data-field="acuse_max_dias" data-row="0" data-fmt="int">—</span> días</p></div>
+    </div>
+
+    <div class="g-grid2">
+      <div class="g-block" id="d-por-doc">
+        <h2 class="g-h2">Avance por tipo de documento</h2>
+        <ul class="g-legend">
+          <li><span class="g-sw" style="background:var(--g-verde)"></span>Entregado</li>
+          <li><span class="g-sw" style="background:var(--g-arena)"></span>En espera de terceros</li>
+          <li><span class="g-sw" style="background:var(--g-dorado)"></span>Por emitir oficio</li>
+          <li><span class="g-sw" style="background:var(--g-gris)"></span>Por confirmar o cotizado</li>
+        </ul>
+        <div class="g-chart dash-skeleton" data-draw="ch_doc" data-source="doc_tipo"></div>
+      </div>
+      <div class="g-block" id="d-depende">
+        <h2 class="g-h2">Documentos pendientes, según de quién dependen</h2>
+        <p class="g-note">Documentos que aún no se entregan.</p>
+        <div class="g-chart dash-skeleton" data-draw="ch_depende" data-source="doc_depende"></div>
+      </div>
+    </div>
+
+    <div class="g-block" id="d-lotes">
+      <h2 class="g-h2">Avance por lote</h2>
+      <p class="g-note">Estado de cada documento. Pase el cursor sobre una celda para ver el detalle anotado en el control.</p>
+      <div class="g-scroll">
+        <table class="g-table g-cards" data-source="doc_lotes" data-row-key="id">
+          <thead><tr>
+            <th data-field="id">Identificador</th>
+            <th data-field="cip">CIP</th>
+            <th data-field="lote">Lote o predio</th>
+            <th data-field="estatus_gestion">Estatus en Gestión</th>
+            <th>CNP</th>
+            <th>Plano</th>
+            <th>CNA</th>
+            <th>CUS</th>
+            <th>CLG</th>
+            <th>Otro</th>
+            <th data-field="costo_estimado" class="g-num">Costo estimado</th>
+          </tr></thead>
+          <tbody data-draw="tb_doc_lotes"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="g-block" id="d-acuses">
+      <h2 class="g-h2">Oficios sin acuse</h2>
+      <p class="g-note">Oficios pendientes de acuse o en proceso de entrega, del más antiguo al más reciente. Días contados desde la fecha del oficio.</p>
+      <div class="g-scroll">
+        <table class="g-table g-cards" data-source="acuses_pend" data-row-key="id">
+          <thead><tr>
+            <th data-field="oficio">Oficio</th>
+            <th data-field="cip">CIP</th>
+            <th data-field="asunto">Asunto</th>
+            <th data-field="fecha_oficio">Fecha del oficio</th>
+            <th data-field="dias" class="g-num">Días</th>
+            <th data-field="estado">Estado</th>
+            <th data-field="medio">Medio</th>
+            <th data-field="responsable">Responsable</th>
+          </tr></thead>
+          <tbody data-draw="tb_acuses"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="g-block" id="d-acuses-estado">
+      <h2 class="g-h2">Oficios emitidos por estado de entrega</h2>
+      <div class="g-chart dash-skeleton" data-draw="ch_acuses" data-source="acuses_estado"></div>
+    </div>
   </section>
   </main>
 
@@ -888,13 +982,17 @@ dash.draw('p_lider_etapa', (el) => {
 G.opciones = (param) => {
   const s = dash.data('solicitudes'), p = dash.data('pagos');
   const S = s.status === 'ok' ? s.data : [];
-  const loading = s.status === 'loading' || (param === 'cip_pago' && p.status === 'loading');
+  const dd = dash.data('documentos'), aa = dash.data('acuses');
+  const loading = param === 'cip_doc' ? (dd.status === 'loading' || aa.status === 'loading') : (s.status === 'loading' || (param === 'cip_pago' && p.status === 'loading'));
   const cuenta = new Map();
   const add = (k) => { if (k) cuenta.set(k, (cuenta.get(k) || 0) + 1); };
   if (param === 'cip') {
     S.forEach((r) => add(r.cip));
   } else if (param === 'cip_pago') {
     (p.status === 'ok' ? p.data : []).forEach((r) => add(r.cip));
+  } else if (param === 'cip_doc') {
+    (dd.status === 'ok' ? dd.data : []).forEach((r) => add(r.cip));
+    (aa.status === 'ok' ? aa.data : []).forEach((r) => { if (r.cip && !cuenta.has(r.cip)) cuenta.set(r.cip, 0); });
   } else if (param === 'anio') {
     S.forEach((r) => add(r.anio));
   } else if (param === 'responsable') {
@@ -1140,7 +1238,7 @@ dash.draw('tb_est', (tb) => {
 <script>
 // Pestañas, enlace e impresión
 (() => {
-  const ids = ['gestion', 'planeacion'];
+  const ids = ['gestion', 'planeacion', 'documentos'];
   const show = (id, link) => {
     document.querySelectorAll('.g-sec').forEach((s) => { s.hidden = s.id !== id; });
     document.querySelectorAll('.g-tab').forEach((b) => {
@@ -1174,13 +1272,185 @@ dash.draw('tb_est', (tb) => {
 </div>
 
 <script>
+// Documentos y acuses
+G.docGrupo = (e) => !e ? '' : e === 'Entregado' ? 'Entregado' : /^por emitir/i.test(e) ? 'Por emitir oficio' : (e === 'Por confirmar' || e === 'Cotizado') ? 'Por confirmar o cotizado' : /^cancel/i.test(e) ? 'Cancelado' : 'En espera de terceros';
+G.docColor = (gr) => ({'Entregado': 'var(--g-verde)', 'En espera de terceros': 'var(--g-arena)', 'Por emitir oficio': 'var(--g-dorado)', 'Por confirmar o cotizado': 'var(--g-gris)', 'Cancelado': 'var(--g-guinda)'}[gr] || 'var(--g-gris)');
+G.docCorto = (e) => !e ? '' : /^por emitir/i.test(e) ? 'Por emitir' : e === 'En espera de respuesta' ? 'En espera' : e;
+G.DOCS = [['CNP', 'CNP'], ['Plano registrado', 'Plano'], ['CNA', 'CNA'], ['CUS', 'CUS'], ['CLG', 'CLG'], ['Otro', 'Otro']];
+
+dash.calc('doc_f', {
+  inputs: ['documentos'],
+  title: 'Documentos con el filtro de CIP',
+  description: 'Documentos por lote del CIP elegido, con su grupo de avance.',
+  fn: (docs) => { const c = G.toList(dash.params().cip_doc); return docs.filter((r) => !c.length || c.includes(r.cip)).map((r) => ({...r, grupo: G.docGrupo(r.estado)})); }
+});
+
+dash.calc('acu_f', {
+  inputs: ['acuses'],
+  title: 'Acuses con el filtro de CIP',
+  description: 'Oficios emitidos del CIP elegido, con los días transcurridos desde la fecha del oficio.',
+  fn: (acu) => { const c = G.toList(dash.params().cip_doc); const hoy = G.todayISO(); return acu.filter((r) => !c.length || c.includes(r.cip)).map((r) => ({...r, dias: r.fecha_oficio ? G.daysBetween(r.fecha_oficio, hoy) : null})); }
+});
+
+dash.calc('kpi_doc', {
+  inputs: ['doc_f', 'acu_f'],
+  title: 'Indicadores de documentos y acuses',
+  description: 'Conteos de documentos por grupo de avance, costo estimado y oficios sin acuse.',
+  fn: (docs, acu) => {
+    const n = (g) => docs.filter((r) => r.grupo === g).length;
+    const pend = acu.filter((r) => r.pendiente);
+    return [{
+      docs: docs.length, lotes: new Set(docs.map((r) => r.identificador)).size, entregados: n('Entregado'), espera: n('En espera de terceros'),
+      por_emitir: n('Por emitir oficio'), por_confirmar: n('Por confirmar o cotizado'),
+      costo_estimado: Math.round(d3.sum(docs.filter((r) => r.tipo_costo === 'Estimado'), (r) => r.costo || 0) * 100) / 100,
+      acuse_pend: pend.length, acuse_max_dias: pend.length ? d3.max(pend, (r) => r.dias || 0) : 0
+    }];
+  }
+});
+
+dash.calc('doc_tipo', {
+  inputs: ['doc_f'],
+  title: 'Avance por tipo de documento',
+  description: 'Número de documentos de cada tipo por grupo de avance.',
+  fn: (docs) => G.DOCS.map(([k, corto]) => {
+    const v = docs.filter((r) => r.documento === k);
+    const c = (g) => v.filter((r) => r.grupo === g).length;
+    return {doc: k === 'Otro' ? 'Otro (cambio de uso de suelo)' : k, entregado: c('Entregado'), espera: c('En espera de terceros'), emitir: c('Por emitir oficio'), confirmar: c('Por confirmar o cotizado') + c('Cancelado'), total: v.length};
+  }).filter((r) => r.total > 0)
+});
+
+dash.calc('doc_depende', {
+  inputs: ['doc_f'],
+  title: 'Documentos pendientes por responsable del siguiente paso',
+  description: 'Documentos no entregados, agrupados por de quién depende el siguiente paso.',
+  fn: (docs) => [...d3.rollup(docs.filter((r) => r.grupo !== 'Entregado'), (v) => v.length, (r) => r.depende || 'Sin dato')].map(([quien, n]) => ({quien, n})).sort((a, b) => b.n - a.n)
+});
+
+dash.calc('doc_lotes', {
+  inputs: ['doc_f', 'solicitudes'],
+  title: 'Avance por lote',
+  description: 'Un renglón por lote con el estado de cada documento y el estatus de la solicitud en Gestión.',
+  fn: (docs, sol) => {
+    const est = new Map(sol.filter((r) => r.identificador).map((r) => [r.identificador, r.estatus]));
+    const orden = [];
+    const por = d3.group(docs, (r) => r.identificador);
+    docs.forEach((r) => { if (!orden.includes(r.identificador)) orden.push(r.identificador); });
+    return orden.map((id) => {
+      const v = por.get(id);
+      const celdas = {}; v.forEach((r) => { celdas[r.documento] = r; });
+      return {id, cip: v[0].cip, lote: v[0].lote, estatus_gestion: est.get(id) || null, celdas,
+        costo_estimado: Math.round(d3.sum(v.filter((r) => r.tipo_costo === 'Estimado'), (r) => r.costo || 0) * 100) / 100};
+    });
+  }
+});
+
+dash.calc('acuses_pend', {
+  inputs: ['acu_f'],
+  title: 'Oficios sin acuse',
+  description: 'Oficios pendientes de acuse o en proceso de entrega, ordenados por días transcurridos.',
+  fn: (acu) => acu.filter((r) => r.pendiente).sort((a, b) => (b.dias || 0) - (a.dias || 0))
+});
+
+dash.calc('acuses_estado', {
+  inputs: ['acu_f'],
+  title: 'Oficios emitidos por estado de entrega',
+  description: 'Número de oficios en cada estado de entrega.',
+  fn: (acu) => [...d3.rollup(acu, (v) => v.length, (r) => r.estado || 'Sin estatus')].map(([estado, n]) => ({estado, n})).sort((a, b) => b.n - a.n)
+});
+
+dash.draw('ch_doc', (el) => {
+  const g = dash.data('doc_tipo');
+  el.classList.toggle('dash-skeleton', g.status === 'loading');
+  if (g.status !== 'ok') { el.replaceChildren(); if (g.status !== 'loading') G.empty(el, G.statusMsg(g.status)); return; }
+  G.hbars(el, g.data || [], {
+    key: 'doc', aria: 'Barras horizontales con el número de documentos de cada tipo según su avance.',
+    total: (d) => d.total,
+    series: [
+      {field: 'entregado', color: 'var(--g-verde)'},
+      {field: 'espera', color: 'var(--g-arena)'},
+      {field: 'emitir', color: 'var(--g-dorado)'},
+      {field: 'confirmar', color: 'var(--g-gris)'}
+    ],
+    tip: (d) => [['Entregados', G.fmt(d.entregado, 'int')], ['En espera de terceros', G.fmt(d.espera, 'int')], ['Por emitir oficio', G.fmt(d.emitir, 'int')], ['Por confirmar o cotizado', G.fmt(d.confirmar, 'int')], ['Total', G.fmt(d.total, 'int')]]
+  });
+});
+
+dash.draw('ch_depende', (el) => {
+  const g = dash.data('doc_depende');
+  el.classList.toggle('dash-skeleton', g.status === 'loading');
+  if (g.status !== 'ok') { el.replaceChildren(); if (g.status !== 'loading') G.empty(el, G.statusMsg(g.status)); return; }
+  G.hbars(el, g.data || [], {
+    key: 'quien', aria: 'Barras horizontales con los documentos pendientes según de quién depende el siguiente paso.',
+    total: (d) => d.n, series: [{field: 'n', color: 'var(--g-guinda)'}],
+    tip: (d) => [['Documentos pendientes', G.fmt(d.n, 'int')]]
+  });
+});
+
+dash.draw('ch_acuses', (el) => {
+  const g = dash.data('acuses_estado');
+  el.classList.toggle('dash-skeleton', g.status === 'loading');
+  if (g.status !== 'ok') { el.replaceChildren(); if (g.status !== 'loading') G.empty(el, G.statusMsg(g.status)); return; }
+  G.hbars(el, g.data || [], {
+    key: 'estado', aria: 'Barras horizontales con el número de oficios emitidos en cada estado de entrega.',
+    total: (d) => d.n, series: [{field: 'n', color: 'var(--g-guinda)'}],
+    tip: (d) => [['Oficios', G.fmt(d.n, 'int')]]
+  });
+});
+
+dash.draw('tb_doc_lotes', (tb) => {
+  const g = dash.data('doc_lotes');
+  tb.replaceChildren();
+  if (g.status !== 'ok') { G.msgRow(tb, 11, G.statusMsg(g.status)); return; }
+  const rows = g.data || [];
+  if (!rows.length) { G.msgRow(tb, 11, 'No hay documentos con este filtro.'); return; }
+  rows.forEach((r) => {
+    const tr = tb.insertRow();
+    tr.setAttribute('data-key', encodeURIComponent(r.id));
+    G.td(tr, r.id, 'g-nw g-strong');
+    G.td(tr, r.cip, 'g-nw');
+    const l = tr.insertCell(); const ld = document.createElement('div'); ld.className = 'g-clamp'; ld.textContent = r.lote || '—'; ld.title = r.lote || ''; l.append(ld);
+    const e = tr.insertCell(); if (r.estatus_gestion) G.pill(e, r.estatus_gestion, G.statusColor(G.grupo({estatus: r.estatus_gestion}))); else e.textContent = '—';
+    G.DOCS.forEach(([k]) => {
+      const c = r.celdas[k]; const td = tr.insertCell(); td.className = 'g-nw';
+      if (!c) { td.textContent = '—'; return; }
+      G.pill(td, G.docCorto(c.estado), G.docColor(G.docGrupo(c.estado)));
+      td.title = [c.estado, c.oficios, c.ultima_fecha ? G.fmtDate(c.ultima_fecha) : null, c.detalle].filter(Boolean).join(' · ');
+    });
+    G.td(tr, r.costo_estimado ? G.fmt(r.costo_estimado, 'money') : '—', 'g-num g-strong');
+  });
+});
+
+dash.draw('tb_acuses', (tb) => {
+  const g = dash.data('acuses_pend');
+  tb.replaceChildren();
+  if (g.status !== 'ok') { G.msgRow(tb, 8, G.statusMsg(g.status)); return; }
+  const rows = g.data || [];
+  if (!rows.length) { G.msgRow(tb, 8, 'No hay oficios sin acuse con este filtro.'); return; }
+  rows.forEach((r) => {
+    const tr = tb.insertRow();
+    tr.setAttribute('data-key', encodeURIComponent(r.id));
+    G.td(tr, r.oficio, 'g-nw g-strong');
+    G.td(tr, r.cip, 'g-nw');
+    const a = tr.insertCell(); const ad = document.createElement('div'); ad.className = 'g-clamp'; ad.textContent = r.asunto || '—'; ad.title = r.asunto || ''; a.append(ad);
+    G.td(tr, r.fecha_oficio ? G.fmtDate(r.fecha_oficio) : 'Sin fecha', 'g-nw');
+    G.td(tr, r.dias === null ? '—' : G.fmt(r.dias, 'int'), 'g-num g-strong');
+    G.td(tr, r.estado);
+    G.td(tr, r.medio);
+    G.td(tr, r.responsable);
+  });
+});
+</script>
+
+<script>
 /* Conexión a Google Sheets: se lee cada vez que alguien abre o recarga la página */
 (function () {
   const FUENTES = {
     // Registro GPGP en Google Sheets (hojas publicadas como CSV)
     gestion: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTiDoLUcG6rJ7GVLyJEg_IUnUfS5BtRYs1c3SruV6btfC60vOfB09QwMrPy2N8x4Q/pub?gid=57048365&single=true&output=csv',
     pagos: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTiDoLUcG6rJ7GVLyJEg_IUnUfS5BtRYs1c3SruV6btfC60vOfB09QwMrPy2N8x4Q/pub?gid=1473681427&single=true&output=csv',
-    planeacion: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTiDoLUcG6rJ7GVLyJEg_IUnUfS5BtRYs1c3SruV6btfC60vOfB09QwMrPy2N8x4Q/pub?gid=976870157&single=true&output=csv'
+    planeacion: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTiDoLUcG6rJ7GVLyJEg_IUnUfS5BtRYs1c3SruV6btfC60vOfB09QwMrPy2N8x4Q/pub?gid=976870157&single=true&output=csv',
+    documentos: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTiDoLUcG6rJ7GVLyJEg_IUnUfS5BtRYs1c3SruV6btfC60vOfB09QwMrPy2N8x4Q/pub?gid=1319771075&single=true&output=csv',
+    acuses: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTiDoLUcG6rJ7GVLyJEg_IUnUfS5BtRYs1c3SruV6btfC60vOfB09QwMrPy2N8x4Q/pub?gid=1338816598&single=true&output=csv'
   };
 
   // Limpieza de valores (fechas dd/mm/aaaa, montos $1,234.56, porcentajes 71%)
@@ -1336,6 +1606,34 @@ dash.draw('tb_est', (tb) => {
     return {ins, est};
   }
 
+  // Hoja Avance por documento: un renglón por lote y documento
+  function documentos(rows) {
+    const out = [];
+    rows.forEach((r, i) => {
+      const id = txt(r['Identificador']), doc = txt(r['Documento']); if (!id || !doc) return;
+      out.push({
+        id: id + ' · ' + doc + ' · ' + (i + 2), identificador: id, cip: txt(r['CIP']), lote: txt(r['Lote o predio']), documento: doc,
+        estado: txt(r['Estado']), oficios: txt(r['Oficio(s) GPGP']), ultima_fecha: fecha(r['Última fecha']), costo: numero(r['Costo ($)']),
+        tipo_costo: txt(r['Tipo de costo']), depende: txt(r['Depende de']), detalle: txt(r['Detalle del control'])
+      });
+    });
+    return out;
+  }
+  // Hoja Acuses de oficios: un renglón por oficio emitido
+  function acuses(rows) {
+    const out = [];
+    rows.forEach((r, i) => {
+      const of = txt(r['Oficio']); if (!of) return;
+      const estado = txt(r['Estado de entrega']) || 'Sin estatus';
+      out.push({
+        id: of + ' · ' + (i + 2), oficio: of, anio: txt(r['Año']), fecha_oficio: fecha(r['Fecha del oficio']), cip: txt(r['CIP']), asunto: txt(r['Asunto']),
+        estado, ultimo_mov: fecha(r['Fecha del último movimiento']), medio: txt(r['Medio']), responsable: txt(r['Responsable']), detalle: txt(r['Detalle del control']),
+        pendiente: /pendiente de acuse|en proceso de entrega/i.test(estado)
+      });
+    });
+    return out;
+  }
+
   const aviso = document.getElementById('gpgp-carga');
   function mostrarError() {
     aviso.hidden = false;
@@ -1366,7 +1664,14 @@ dash.draw('tb_est', (tb) => {
   }).catch((e) => { console.error('Planeación: ' + (e && e.message ? e.message : e)); fallas.push('planeacion'); dash._set('instrumentos', [], 'error'); dash._set('estudios', [], 'error'); })
     .finally(() => dash._schedule());
 
-  Promise.all([pG, pP, pPag]).then(() => {
+  const pDoc = leer(FUENTES.documentos).then((rows) => { dash._set('documentos', documentos(rows), 'ok'); })
+    .catch((e) => { console.error('Avance por documento: ' + (e && e.message ? e.message : e)); dash._set('documentos', [], 'error'); })
+    .finally(() => dash._schedule());
+  const pAcu = leer(FUENTES.acuses).then((rows) => { dash._set('acuses', acuses(rows), 'ok'); })
+    .catch((e) => { console.error('Acuses de oficios: ' + (e && e.message ? e.message : e)); dash._set('acuses', [], 'error'); })
+    .finally(() => dash._schedule());
+
+  Promise.all([pG, pP, pPag, pDoc, pAcu]).then(() => {
     window.GPGP_ULTIMA = fallas.length >= 2 ? null : new Date();
     if (fallas.length) mostrarError(); else aviso.hidden = true;
     dash._schedule();
