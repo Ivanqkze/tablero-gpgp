@@ -303,7 +303,7 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
 .g-k-val small{font-size:13px;font-weight:400;color:#6B6B6B}
 .g-calidad{margin-top:-4px}
 /* Franja de transparencia */
-.g-transp{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px 16px;background:#F7F3EA;border-left:4px solid var(--g-guinda);border-radius:2px}
+.g-transp{margin-top:28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px 16px;background:#F7F3EA;border-left:4px solid var(--g-guinda);border-radius:2px}
 .g-transp.g-off{display:none}
 .g-tr-ring{flex:0 0 auto;width:64px;height:64px}
 .g-tr-ring text{font-family:var(--g-font);fill:var(--g-negro)}
@@ -409,8 +409,6 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
     </div>
     <p class="g-note g-calidad" id="g-calidad">Calidad del registro: <span data-draw="kpi" data-source="kpi_gestion" data-field="sin_resp_abiertas" data-row="0" data-fmt="int">—</span> solicitudes abiertas sin responsable asignado · <span data-draw="kpi" data-source="kpi_gestion" data-field="sin_estatus" data-row="0" data-fmt="int">—</span> sin estatus · <span data-draw="kpi" data-source="kpi_gestion" data-field="abiertas_sin_fecha" data-row="0" data-fmt="int">—</span> sin fecha de solicitud.</p>
 
-    <div class="g-transp g-off" id="g-transparencia" data-draw="transp" role="group" aria-label="Solicitudes de transparencia"></div>
-
     <div class="g-grid2">
       <div class="g-block" id="g-por-cip">
         <h2 class="g-h2">Solicitudes por CIP y estatus</h2>
@@ -501,6 +499,8 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
         </div>
       </div>
     </div>
+
+    <div class="g-transp g-off" id="g-transparencia" data-draw="transp" role="group" aria-label="Solicitudes de transparencia"></div>
 
   </section>
 
