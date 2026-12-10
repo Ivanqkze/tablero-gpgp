@@ -2,7 +2,7 @@
 <html lang="es-MX">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdnjs.cloudflare.com 'sha256-fKJVEuXVy/21RZfJ2UodPqv90eX6HtP+onYK18JuU7g=' 'sha256-BGWN4NdkwC1Tp8ltrXFQgxME972HgkpXw8aSERa+p20=' 'sha256-/dH9X/YqyfSbPVwPjFmamKiOm2welZqTl05IxK6EWQM=' 'sha256-y9HJuN7baE1F3ps95RV3BpwQld3tFo6+zt8Uxcx6mlY=' 'sha256-hYXuogieBCrgBCiFHFH6r5GWq2Xa3BRqvatSbQjL9sE=' 'sha256-0CSNlyGHUlPQK+EMIAh9tDhKYtppqpLLeipIGmZ5Rrw=' 'sha256-ga/Pn9OgfXLNRpZmIKnerBNfIKQvYk5McQhro9JWajg=' 'sha256-bOAnh63uiTgajgnhXPLww1ksIcKNKM2V0XWAnAqoXwY=' 'sha256-A3xjl9e9QQonC9GJLZ/u8YAzFt0N4OBh8RK3gg0XZIw=' 'sha256-NKHigKylmeXCjLCqKAvh7J/slSxiBWtuRPtF6bqF2Ts='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; connect-src https://docs.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdnjs.cloudflare.com 'sha256-fKJVEuXVy/21RZfJ2UodPqv90eX6HtP+onYK18JuU7g=' 'sha256-BGWN4NdkwC1Tp8ltrXFQgxME972HgkpXw8aSERa+p20=' 'sha256-/dH9X/YqyfSbPVwPjFmamKiOm2welZqTl05IxK6EWQM=' 'sha256-y9HJuN7baE1F3ps95RV3BpwQld3tFo6+zt8Uxcx6mlY=' 'sha256-hYXuogieBCrgBCiFHFH6r5GWq2Xa3BRqvatSbQjL9sE=' 'sha256-w0ltIXeYVXZhLy/MwRi4PkqGYlKVQPtqnqei8tpy17g=' 'sha256-ga/Pn9OgfXLNRpZmIKnerBNfIKQvYk5McQhro9JWajg=' 'sha256-bOAnh63uiTgajgnhXPLww1ksIcKNKM2V0XWAnAqoXwY=' 'sha256-A3xjl9e9QQonC9GJLZ/u8YAzFt0N4OBh8RK3gg0XZIw=' 'sha256-NKHigKylmeXCjLCqKAvh7J/slSxiBWtuRPtF6bqF2Ts='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; connect-src https://docs.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <script>
 // No permite que el tablero se muestre dentro de otro sitio (marco o iframe).
@@ -1039,17 +1039,25 @@ dash.draw('transp', (el) => {
   // Gráfica por mes: ocupa el espacio libre de la franja
   const box = document.createElement('div'); box.className = 'g-tr-mes'; el.append(box);
   const sm = document.createElement('small'); sm.textContent = f(k.total) + ' solicitudes recibidas en ' + k.anio + ', por mes'; box.append(sm);
-  const W = Math.max(200, box.clientWidth - 20), H = 62, top = 12, bot = 14, bw = W / 12;
+  const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  const W = Math.max(200, box.clientWidth - 20), bw = W / 12;
+  const sv = d3.select(box).append('svg').attr('role', 'img').attr('aria-label', 'Solicitudes recibidas por mes');
+  // Nombre completo del mes: en una fila si cabe; si no, en dos filas alternadas
+  const meas = sv.append('text');
+  const maxL = d3.max(MESES, (t) => { meas.text(t); return meas.node().getComputedTextLength(); });
+  meas.remove();
+  const filas = maxL + 4 <= bw ? 1 : 2;
+  const top = 12, bot = filas === 1 ? 14 : 26, H = 48 + bot;
+  sv.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
   const y = d3.scaleLinear().domain([0, d3.max(k.meses, (d) => d.n) || 1]).range([0, H - top - bot]);
-  const sv = d3.select(box).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Solicitudes recibidas por mes');
-  const L = ['E', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'], MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
   const gm = sv.selectAll('g').data(k.meses).join('g').attr('transform', (d, i) => `translate(${i * bw},0)`);
   const pad = Math.min(6, bw * 0.2);
   gm.append('rect').attr('x', pad).attr('width', bw - 2 * pad).attr('y', (d) => H - bot - Math.max(1, y(d.n))).attr('height', (d) => Math.max(1, y(d.n)))
     .style('fill', (d) => d.n ? 'var(--g-guinda)' : '#E3D9C6');
   gm.filter((d) => d.n > 0).append('text').attr('class', 'g-tr-n').attr('x', bw / 2).attr('y', (d) => H - bot - y(d.n) - 3).attr('text-anchor', 'middle').text((d) => d.n);
-  gm.append('text').attr('x', bw / 2).attr('y', H - 2).attr('text-anchor', 'middle').text((d, i) => L[i]);
-  gm.append('title').text((d, i) => MES[i] + ': ' + d.n + (d.n === 1 ? ' solicitud' : ' solicitudes'));
+  gm.filter((d, i) => filas === 2 && i % 2 === 1).append('line').attr('x1', bw / 2).attr('x2', bw / 2).attr('y1', H - bot + 2).attr('y2', H - 13).style('stroke', '#D9CFBC');
+  gm.append('text').attr('x', bw / 2).attr('y', (d, i) => filas === 2 && i % 2 === 1 ? H - 2 : H - bot + 11).attr('text-anchor', 'middle').text((d, i) => MESES[i]);
+  gm.append('title').text((d, i) => MESES[i] + ': ' + d.n + (d.n === 1 ? ' solicitud' : ' solicitudes'));
 });
 </script>
 
