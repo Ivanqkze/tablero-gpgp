@@ -2,7 +2,7 @@
 <html lang="es-MX">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdnjs.cloudflare.com 'sha256-fKJVEuXVy/21RZfJ2UodPqv90eX6HtP+onYK18JuU7g=' 'sha256-BGWN4NdkwC1Tp8ltrXFQgxME972HgkpXw8aSERa+p20=' 'sha256-/dH9X/YqyfSbPVwPjFmamKiOm2welZqTl05IxK6EWQM=' 'sha256-y9HJuN7baE1F3ps95RV3BpwQld3tFo6+zt8Uxcx6mlY=' 'sha256-hYXuogieBCrgBCiFHFH6r5GWq2Xa3BRqvatSbQjL9sE=' 'sha256-ga/Pn9OgfXLNRpZmIKnerBNfIKQvYk5McQhro9JWajg=' 'sha256-bOAnh63uiTgajgnhXPLww1ksIcKNKM2V0XWAnAqoXwY=' 'sha256-A3xjl9e9QQonC9GJLZ/u8YAzFt0N4OBh8RK3gg0XZIw=' 'sha256-1XXt8v7WsFtyHwJPthRuSbFV/iNeEWUxJiwKcs/MwXA='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; connect-src https://docs.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdnjs.cloudflare.com 'sha256-fKJVEuXVy/21RZfJ2UodPqv90eX6HtP+onYK18JuU7g=' 'sha256-BGWN4NdkwC1Tp8ltrXFQgxME972HgkpXw8aSERa+p20=' 'sha256-/dH9X/YqyfSbPVwPjFmamKiOm2welZqTl05IxK6EWQM=' 'sha256-y9HJuN7baE1F3ps95RV3BpwQld3tFo6+zt8Uxcx6mlY=' 'sha256-hYXuogieBCrgBCiFHFH6r5GWq2Xa3BRqvatSbQjL9sE=' 'sha256-n6TbPUnwh9Y5tFYnfkjJSvU3nahOQcdWTIfLrGE5yU0=' 'sha256-ga/Pn9OgfXLNRpZmIKnerBNfIKQvYk5McQhro9JWajg=' 'sha256-bOAnh63uiTgajgnhXPLww1ksIcKNKM2V0XWAnAqoXwY=' 'sha256-A3xjl9e9QQonC9GJLZ/u8YAzFt0N4OBh8RK3gg0XZIw=' 'sha256-NKHigKylmeXCjLCqKAvh7J/slSxiBWtuRPtF6bqF2Ts='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; connect-src https://docs.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <script>
 // No permite que el tablero se muestre dentro de otro sitio (marco o iframe).
@@ -299,6 +299,17 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
 @media (max-width:640px){#dash-root .g-kpis{gap:1px}#dash-root .g-brand{padding:14px 0 12px}}
 .g-k-val small{font-size:13px;font-weight:400;color:#6B6B6B}
 .g-calidad{margin-top:-4px}
+/* Franja de transparencia */
+.g-transp{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px 16px;background:#F7F3EA;border-left:4px solid var(--g-guinda);border-radius:2px}
+.g-transp.g-off{display:none}
+.g-tr-ring{flex:0 0 auto;width:64px;height:64px}
+.g-tr-ring text{font-family:var(--g-font);fill:var(--g-negro)}
+.g-tr-txt{flex:1 1 320px;margin:0;font-size:var(--cds-font-size-body);line-height:1.5}
+.g-tr-txt b{color:var(--g-guinda-osc)}
+.g-tr-kick{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--g-dorado);font-weight:700;margin-bottom:2px}
+.g-tr-mes{flex:0 0 auto;display:flex;flex-direction:column;gap:2px}
+.g-tr-mes small{font-size:11px;color:#6B6B6B}
+@media (max-width:640px){.g-tr-mes{display:none}}
 /* Filtros compactos */
 .g-filters{gap:8px;align-items:center}
 .g-ms{min-width:0}
@@ -387,6 +398,8 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
       <div class="g-card" id="k-espera"><p class="g-k-lab">En espera de respuesta</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_gestion" data-field="en_espera" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub">de <span data-draw="kpi" data-source="kpi_gestion" data-field="abiertas" data-row="0" data-fmt="int">—</span> abiertas</p></div>
     </div>
     <p class="g-note g-calidad" id="g-calidad">Calidad del registro: <span data-draw="kpi" data-source="kpi_gestion" data-field="sin_resp_abiertas" data-row="0" data-fmt="int">—</span> solicitudes abiertas sin responsable asignado · <span data-draw="kpi" data-source="kpi_gestion" data-field="sin_estatus" data-row="0" data-fmt="int">—</span> sin estatus · <span data-draw="kpi" data-source="kpi_gestion" data-field="abiertas_sin_fecha" data-row="0" data-fmt="int">—</span> sin fecha de solicitud.</p>
+
+    <div class="g-transp g-off" id="g-transparencia" data-draw="transp" role="group" aria-label="Solicitudes de transparencia"></div>
 
     <div class="g-grid2">
       <div class="g-block" id="g-por-cip">
@@ -966,6 +979,64 @@ dash.onData(() => {
 </script>
 
 <script>
+// Franja de solicitudes de transparencia (no depende de los filtros)
+dash.calc('kpi_transp', {
+  inputs: ['transparencia'],
+  title: 'Solicitudes de acceso a la información',
+  description: 'Solicitudes de transparencia turnadas a la GPGP en el año más reciente: atendidas, en plazo, días hábiles promedio y recibidas por mes.',
+  fn: (rows) => {
+    if (!rows.length) return [];
+    const anio = d3.max(rows, (r) => r.anio);
+    const v = rows.filter((r) => r.anio === anio);
+    const at = v.filter((r) => r.fecha_respuesta);
+    const enPlazo = at.filter((r) => r.cumplimiento === 'En plazo').length;
+    const dias = at.map((r) => r.dias).filter((x) => x !== null);
+    const meses = d3.range(1, 13).map((m) => ({m, n: v.filter((r) => +r.fecha_recepcion.slice(5, 7) === m).length}));
+    return [{anio, total: v.length, atendidas: at.length, en_plazo: enPlazo, pct: at.length ? Math.round(enPlazo / at.length * 100) : null,
+      dias_prom: dias.length ? d3.mean(dias) : null, en_tramite: v.filter((r) => !r.fecha_respuesta && r.cumplimiento !== 'Vencida sin respuesta').length,
+      vencidas: v.filter((r) => r.cumplimiento === 'Vencida sin respuesta').length,
+      no_atrib: at.filter((r) => /no es atribuci/i.test(r.sentido || '')).length, meses}];
+  }
+});
+
+dash.draw('transp', (el) => {
+  const g = dash.data('kpi_transp');
+  if (g.status !== 'ok' || !g.data || !g.data.length) { el.classList.add('g-off'); return; }
+  const k = g.data[0];
+  el.classList.remove('g-off');
+  el.replaceChildren();
+  const f = (n) => d3.format(',d')(n);
+  // Anillo con el porcentaje en plazo
+  const S = 64, R = 28, sw = 7;
+  const svg = d3.select(el).append('svg').attr('class', 'g-tr-ring').attr('viewBox', `0 0 ${S} ${S}`).attr('role', 'img')
+    .attr('aria-label', `${k.pct}% de las solicitudes atendidas dentro del plazo`);
+  const arc = d3.arc().innerRadius(R - sw).outerRadius(R).startAngle(0);
+  const gg = svg.append('g').attr('transform', `translate(${S / 2},${S / 2})`);
+  gg.append('path').attr('d', arc({endAngle: 2 * Math.PI})).style('fill', 'var(--g-arena)');
+  gg.append('path').attr('d', arc({endAngle: 2 * Math.PI * (k.pct || 0) / 100})).style('fill', 'var(--g-verde)');
+  gg.append('text').attr('text-anchor', 'middle').attr('dy', '0.35em').style('font-size', '15px').style('font-weight', '700').text((k.pct ?? '—') + '%');
+  // Texto
+  const p = document.createElement('p'); p.className = 'g-tr-txt';
+  const kick = document.createElement('span'); kick.className = 'g-tr-kick'; kick.textContent = 'Transparencia ' + k.anio; p.append(kick);
+  const add = (t, bold) => { const n = bold ? document.createElement('b') : document.createTextNode(t); if (bold) n.textContent = t; p.append(n); };
+  add('La Gerencia atendió '); add(f(k.atendidas) + ' de ' + f(k.total), true); add(' solicitudes de acceso a la información; '); add(k.pct + '% dentro del plazo', true);
+  add(' y con respuesta en '); add(d3.format('.1f')(k.dias_prom).replace('.0', '') + ' días hábiles', true); add(' en promedio.');
+  if (k.en_tramite) { add(' '); add(f(k.en_tramite) + ' en trámite', true); add(k.vencidas ? '.' : ', ninguna vencida.'); }
+  if (k.vencidas) { add(' '); add(f(k.vencidas) + ' vencidas sin respuesta', true); add('.'); }
+  el.append(p);
+  // Minigráfica por mes
+  const box = document.createElement('div'); box.className = 'g-tr-mes'; el.append(box);
+  const W = 132, H = 34, bw = W / 12;
+  const y = d3.scaleLinear().domain([0, d3.max(k.meses, (d) => d.n) || 1]).range([0, H - 2]);
+  const sv = d3.select(box).append('svg').attr('width', W).attr('height', H).attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Solicitudes recibidas por mes');
+  const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  sv.selectAll('rect').data(k.meses).join('rect').attr('x', (d, i) => i * bw + 1).attr('width', bw - 2).attr('y', (d) => H - Math.max(1, y(d.n))).attr('height', (d) => Math.max(1, y(d.n)))
+    .style('fill', (d) => d.n ? 'var(--g-guinda)' : 'var(--g-arena)').append('title').text((d, i) => MES[i] + ': ' + d.n);
+  const sm = document.createElement('small'); sm.textContent = 'Solicitudes recibidas por mes'; box.append(sm);
+});
+</script>
+
+<script>
 // Gráficas
 dash.draw('ch_cip', (el) => {
   const g = dash.data('sol_cip');
@@ -1180,7 +1251,8 @@ dash.draw('tb_est', (tb) => {
     // Registro GPGP en Google Sheets (hojas publicadas como CSV)
     gestion: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTiDoLUcG6rJ7GVLyJEg_IUnUfS5BtRYs1c3SruV6btfC60vOfB09QwMrPy2N8x4Q/pub?gid=57048365&single=true&output=csv',
     pagos: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTiDoLUcG6rJ7GVLyJEg_IUnUfS5BtRYs1c3SruV6btfC60vOfB09QwMrPy2N8x4Q/pub?gid=1473681427&single=true&output=csv',
-    planeacion: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTiDoLUcG6rJ7GVLyJEg_IUnUfS5BtRYs1c3SruV6btfC60vOfB09QwMrPy2N8x4Q/pub?gid=976870157&single=true&output=csv'
+    planeacion: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTiDoLUcG6rJ7GVLyJEg_IUnUfS5BtRYs1c3SruV6btfC60vOfB09QwMrPy2N8x4Q/pub?gid=976870157&single=true&output=csv',
+    transparencia: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTiDoLUcG6rJ7GVLyJEg_IUnUfS5BtRYs1c3SruV6btfC60vOfB09QwMrPy2N8x4Q/pub?gid=1302147022&single=true&output=csv'
   };
 
   // Limpieza de valores (fechas dd/mm/aaaa, montos $1,234.56, porcentajes 71%)
@@ -1336,6 +1408,18 @@ dash.draw('tb_est', (tb) => {
     return {ins, est};
   }
 
+  // Hoja Transparencia: una fila por solicitud de acceso a la información
+  function transparencia(rows) {
+    const out = [];
+    rows.forEach((r) => {
+      const fol = txt(r['Folio']); const rec = fecha(r['Fecha de recepción']); if (!fol || !rec) return;
+      const d = numero(r['Días hábiles de respuesta']);
+      out.push({folio: fol, anio: rec.slice(0, 4), fecha_recepcion: rec, fecha_vencimiento: fecha(r['Fecha de vencimiento']), fecha_respuesta: fecha(r['Fecha de respuesta']),
+        estatus: txt(r['Estatus']), dias: d, cumplimiento: txt(r['Cumplimiento']), sentido: txt(r['Sentido de la respuesta'])});
+    });
+    return out;
+  }
+
   const aviso = document.getElementById('gpgp-carga');
   function mostrarError() {
     aviso.hidden = false;
@@ -1364,6 +1448,11 @@ dash.draw('tb_est', (tb) => {
     const {ins, est} = planeacion(rows);
     dash._set('instrumentos', ins, 'ok'); dash._set('estudios', est, 'ok');
   }).catch((e) => { console.error('Planeación: ' + (e && e.message ? e.message : e)); fallas.push('planeacion'); dash._set('instrumentos', [], 'error'); dash._set('estudios', [], 'error'); })
+    .finally(() => dash._schedule());
+
+  // Transparencia: si falla, la franja simplemente no se muestra
+  leer(FUENTES.transparencia).then((rows) => { dash._set('transparencia', transparencia(rows), 'ok'); })
+    .catch((e) => { console.error('Transparencia: ' + (e && e.message ? e.message : e)); dash._set('transparencia', [], 'error'); })
     .finally(() => dash._schedule());
 
   Promise.all([pG, pP, pPag]).then(() => {
