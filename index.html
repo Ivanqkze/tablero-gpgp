@@ -2,7 +2,7 @@
 <html lang="es-MX">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdnjs.cloudflare.com 'sha256-fKJVEuXVy/21RZfJ2UodPqv90eX6HtP+onYK18JuU7g=' 'sha256-BGWN4NdkwC1Tp8ltrXFQgxME972HgkpXw8aSERa+p20=' 'sha256-/dH9X/YqyfSbPVwPjFmamKiOm2welZqTl05IxK6EWQM=' 'sha256-y9HJuN7baE1F3ps95RV3BpwQld3tFo6+zt8Uxcx6mlY=' 'sha256-hYXuogieBCrgBCiFHFH6r5GWq2Xa3BRqvatSbQjL9sE=' 'sha256-n6TbPUnwh9Y5tFYnfkjJSvU3nahOQcdWTIfLrGE5yU0=' 'sha256-ga/Pn9OgfXLNRpZmIKnerBNfIKQvYk5McQhro9JWajg=' 'sha256-bOAnh63uiTgajgnhXPLww1ksIcKNKM2V0XWAnAqoXwY=' 'sha256-A3xjl9e9QQonC9GJLZ/u8YAzFt0N4OBh8RK3gg0XZIw=' 'sha256-NKHigKylmeXCjLCqKAvh7J/slSxiBWtuRPtF6bqF2Ts='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; connect-src https://docs.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdnjs.cloudflare.com 'sha256-fKJVEuXVy/21RZfJ2UodPqv90eX6HtP+onYK18JuU7g=' 'sha256-BGWN4NdkwC1Tp8ltrXFQgxME972HgkpXw8aSERa+p20=' 'sha256-/dH9X/YqyfSbPVwPjFmamKiOm2welZqTl05IxK6EWQM=' 'sha256-y9HJuN7baE1F3ps95RV3BpwQld3tFo6+zt8Uxcx6mlY=' 'sha256-hYXuogieBCrgBCiFHFH6r5GWq2Xa3BRqvatSbQjL9sE=' 'sha256-Vl7bZDjTi12Vwuqw7tIDtIQ89I8lDiGy4S9BwsINjTo=' 'sha256-ga/Pn9OgfXLNRpZmIKnerBNfIKQvYk5McQhro9JWajg=' 'sha256-bOAnh63uiTgajgnhXPLww1ksIcKNKM2V0XWAnAqoXwY=' 'sha256-A3xjl9e9QQonC9GJLZ/u8YAzFt0N4OBh8RK3gg0XZIw=' 'sha256-NKHigKylmeXCjLCqKAvh7J/slSxiBWtuRPtF6bqF2Ts='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; connect-src https://docs.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <script>
 // No permite que el tablero se muestre dentro de otro sitio (marco o iframe).
@@ -992,10 +992,12 @@ dash.calc('kpi_transp', {
     const enPlazo = at.filter((r) => r.cumplimiento === 'En plazo').length;
     const dias = at.map((r) => r.dias).filter((x) => x !== null);
     const meses = d3.range(1, 13).map((m) => ({m, n: v.filter((r) => +r.fecha_recepcion.slice(5, 7) === m).length}));
-    return [{anio, total: v.length, atendidas: at.length, en_plazo: enPlazo, pct: at.length ? Math.round(enPlazo / at.length * 100) : null,
+    return [{anio, total: v.length, atendidas: at.length, en_plazo: enPlazo, pct_plazo: at.length ? Math.round(enPlazo / at.length * 100) : null,
       dias_prom: dias.length ? d3.mean(dias) : null, en_tramite: v.filter((r) => !r.fecha_respuesta && r.cumplimiento !== 'Vencida sin respuesta').length,
       vencidas: v.filter((r) => r.cumplimiento === 'Vencida sin respuesta').length,
-      no_atrib: at.filter((r) => /no es atribuci/i.test(r.sentido || '')).length, meses}];
+      no_atrib: at.filter((r) => /no es atribuci/i.test(r.sentido || '')).length, meses}].map((k) => ({...k,
+      // Cumplimiento: solicitudes respondidas entre las que ya debían tener respuesta (respondidas + vencidas sin respuesta)
+      pct: (k.atendidas + k.vencidas) ? Math.round(k.atendidas / (k.atendidas + k.vencidas) * 100) : null}));
   }
 });
 
@@ -1009,7 +1011,7 @@ dash.draw('transp', (el) => {
   // Anillo con el porcentaje en plazo
   const S = 64, R = 28, sw = 7;
   const svg = d3.select(el).append('svg').attr('class', 'g-tr-ring').attr('viewBox', `0 0 ${S} ${S}`).attr('role', 'img')
-    .attr('aria-label', `${k.pct}% de las solicitudes atendidas dentro del plazo`);
+    .attr('aria-label', `${k.pct}% de cumplimiento en solicitudes de transparencia`);
   const arc = d3.arc().innerRadius(R - sw).outerRadius(R).startAngle(0);
   const gg = svg.append('g').attr('transform', `translate(${S / 2},${S / 2})`);
   gg.append('path').attr('d', arc({endAngle: 2 * Math.PI})).style('fill', 'var(--g-arena)');
@@ -1019,10 +1021,12 @@ dash.draw('transp', (el) => {
   const p = document.createElement('p'); p.className = 'g-tr-txt';
   const kick = document.createElement('span'); kick.className = 'g-tr-kick'; kick.textContent = 'Transparencia ' + k.anio; p.append(kick);
   const add = (t, bold) => { const n = bold ? document.createElement('b') : document.createTextNode(t); if (bold) n.textContent = t; p.append(n); };
-  add('La Gerencia atendió '); add(f(k.atendidas) + ' de ' + f(k.total), true); add(' solicitudes de acceso a la información; '); add(k.pct + '% dentro del plazo', true);
-  add(' y con respuesta en '); add(d3.format('.1f')(k.dias_prom).replace('.0', '') + ' días hábiles', true); add(' en promedio.');
-  if (k.en_tramite) { add(' '); add(f(k.en_tramite) + ' en trámite', true); add(k.vencidas ? '.' : ', ninguna vencida.'); }
-  if (k.vencidas) { add(' '); add(f(k.vencidas) + ' vencidas sin respuesta', true); add('.'); }
+  add(k.pct + '% de cumplimiento', true); add(' en solicitudes de acceso a la información: la Gerencia ha respondido ');
+  add(f(k.atendidas), true);
+  add(k.vencidas ? ' y ' : ' y ninguna se ha quedado sin respuesta al vencer su plazo, ');
+  if (k.vencidas) { add(f(k.vencidas) + ' quedaron sin respuesta al vencer su plazo', true); add(', '); }
+  add('con un promedio de '); add(d3.format('.1f')(k.dias_prom).replace('.0', '') + ' días hábiles', true); add('.');
+  if (k.en_tramite) { add(' Otras '); add(f(k.en_tramite), true); add(' están en trámite, dentro de plazo.'); }
   el.append(p);
   // Minigráfica por mes
   const box = document.createElement('div'); box.className = 'g-tr-mes'; el.append(box);
