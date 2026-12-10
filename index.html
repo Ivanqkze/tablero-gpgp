@@ -2,7 +2,7 @@
 <html lang="es-MX">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdnjs.cloudflare.com 'sha256-fKJVEuXVy/21RZfJ2UodPqv90eX6HtP+onYK18JuU7g=' 'sha256-BGWN4NdkwC1Tp8ltrXFQgxME972HgkpXw8aSERa+p20=' 'sha256-/dH9X/YqyfSbPVwPjFmamKiOm2welZqTl05IxK6EWQM=' 'sha256-y9HJuN7baE1F3ps95RV3BpwQld3tFo6+zt8Uxcx6mlY=' 'sha256-hYXuogieBCrgBCiFHFH6r5GWq2Xa3BRqvatSbQjL9sE=' 'sha256-VACsEsgouLBXGnxINlUsjGFn04/ZeSETOcl5RAL6fR0=' 'sha256-ga/Pn9OgfXLNRpZmIKnerBNfIKQvYk5McQhro9JWajg=' 'sha256-bOAnh63uiTgajgnhXPLww1ksIcKNKM2V0XWAnAqoXwY=' 'sha256-A3xjl9e9QQonC9GJLZ/u8YAzFt0N4OBh8RK3gg0XZIw=' 'sha256-NKHigKylmeXCjLCqKAvh7J/slSxiBWtuRPtF6bqF2Ts='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; connect-src https://docs.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdnjs.cloudflare.com 'sha256-fKJVEuXVy/21RZfJ2UodPqv90eX6HtP+onYK18JuU7g=' 'sha256-BGWN4NdkwC1Tp8ltrXFQgxME972HgkpXw8aSERa+p20=' 'sha256-/dH9X/YqyfSbPVwPjFmamKiOm2welZqTl05IxK6EWQM=' 'sha256-y9HJuN7baE1F3ps95RV3BpwQld3tFo6+zt8Uxcx6mlY=' 'sha256-hYXuogieBCrgBCiFHFH6r5GWq2Xa3BRqvatSbQjL9sE=' 'sha256-0CSNlyGHUlPQK+EMIAh9tDhKYtppqpLLeipIGmZ5Rrw=' 'sha256-ga/Pn9OgfXLNRpZmIKnerBNfIKQvYk5McQhro9JWajg=' 'sha256-bOAnh63uiTgajgnhXPLww1ksIcKNKM2V0XWAnAqoXwY=' 'sha256-A3xjl9e9QQonC9GJLZ/u8YAzFt0N4OBh8RK3gg0XZIw=' 'sha256-NKHigKylmeXCjLCqKAvh7J/slSxiBWtuRPtF6bqF2Ts='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; connect-src https://docs.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <script>
 // No permite que el tablero se muestre dentro de otro sitio (marco o iframe).
@@ -304,15 +304,18 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
 .g-transp.g-off{display:none}
 .g-tr-ring{flex:0 0 auto;width:64px;height:64px}
 .g-tr-ring text{font-family:var(--g-font);fill:var(--g-negro)}
-.g-tr-main{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.g-tr-main{flex:0 1 auto;min-width:0;display:flex;flex-direction:column;gap:6px}
 .g-tr-kick{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--g-dorado);font-weight:700}
 .g-tr-head{margin:0;font-size:17px;font-weight:700;line-height:1.3;color:var(--g-negro)}
 .g-tr-stats{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 0}
 .g-tr-stats li{display:flex;align-items:baseline;gap:6px;padding:0 14px;border-left:1px solid #D9CFBC;font-size:13px;color:#4A4A4A}
 .g-tr-stats li:first-child{padding-left:0;border-left:0}
 .g-tr-stats b{font-size:18px;color:var(--g-guinda-osc)}
-.g-tr-mes{flex:0 0 auto;display:flex;flex-direction:column;gap:2px}
-.g-tr-mes small{font-size:11px;color:#6B6B6B}
+.g-tr-mes{flex:1 1 240px;min-width:200px;display:flex;flex-direction:column;gap:4px;padding-left:20px;border-left:1px solid #D9CFBC;align-self:stretch;justify-content:center}
+.g-tr-mes small{font-size:12px;color:#6B6B6B}
+.g-tr-mes svg{display:block;width:100%}
+.g-tr-mes text{font-family:var(--g-font);font-size:10px;fill:#6B6B6B}
+.g-tr-mes text.g-tr-n{fill:var(--g-guinda-osc);font-weight:700}
 @media (max-width:640px){.g-tr-mes{display:none}.g-tr-stats{flex-direction:column;gap:2px}.g-tr-stats li{padding:0;border-left:0}}
 /* Filtros compactos */
 .g-filters{gap:8px;align-items:center}
@@ -1033,15 +1036,20 @@ dash.draw('transp', (el) => {
   if (k.en_tramite) stat(f(k.en_tramite), 'en trámite, dentro de plazo');
   main.append(kick, head, ul);
   el.append(main);
-  // Minigráfica por mes
+  // Gráfica por mes: ocupa el espacio libre de la franja
   const box = document.createElement('div'); box.className = 'g-tr-mes'; el.append(box);
-  const W = 132, H = 34, bw = W / 12;
-  const y = d3.scaleLinear().domain([0, d3.max(k.meses, (d) => d.n) || 1]).range([0, H - 2]);
-  const sv = d3.select(box).append('svg').attr('width', W).attr('height', H).attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Solicitudes recibidas por mes');
-  const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-  sv.selectAll('rect').data(k.meses).join('rect').attr('x', (d, i) => i * bw + 1).attr('width', bw - 2).attr('y', (d) => H - Math.max(1, y(d.n))).attr('height', (d) => Math.max(1, y(d.n)))
-    .style('fill', (d) => d.n ? 'var(--g-guinda)' : 'var(--g-arena)').append('title').text((d, i) => MES[i] + ': ' + d.n);
-  const sm = document.createElement('small'); sm.textContent = f(k.total) + ' recibidas en ' + k.anio + ', por mes'; box.append(sm);
+  const sm = document.createElement('small'); sm.textContent = f(k.total) + ' solicitudes recibidas en ' + k.anio + ', por mes'; box.append(sm);
+  const W = Math.max(200, box.clientWidth - 20), H = 62, top = 12, bot = 14, bw = W / 12;
+  const y = d3.scaleLinear().domain([0, d3.max(k.meses, (d) => d.n) || 1]).range([0, H - top - bot]);
+  const sv = d3.select(box).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Solicitudes recibidas por mes');
+  const L = ['E', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'], MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  const gm = sv.selectAll('g').data(k.meses).join('g').attr('transform', (d, i) => `translate(${i * bw},0)`);
+  const pad = Math.min(6, bw * 0.2);
+  gm.append('rect').attr('x', pad).attr('width', bw - 2 * pad).attr('y', (d) => H - bot - Math.max(1, y(d.n))).attr('height', (d) => Math.max(1, y(d.n)))
+    .style('fill', (d) => d.n ? 'var(--g-guinda)' : '#E3D9C6');
+  gm.filter((d) => d.n > 0).append('text').attr('class', 'g-tr-n').attr('x', bw / 2).attr('y', (d) => H - bot - y(d.n) - 3).attr('text-anchor', 'middle').text((d) => d.n);
+  gm.append('text').attr('x', bw / 2).attr('y', H - 2).attr('text-anchor', 'middle').text((d, i) => L[i]);
+  gm.append('title').text((d, i) => MES[i] + ': ' + d.n + (d.n === 1 ? ' solicitud' : ' solicitudes'));
 });
 </script>
 
