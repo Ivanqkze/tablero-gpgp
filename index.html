@@ -2,7 +2,7 @@
 <html lang="es-MX">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdnjs.cloudflare.com 'sha256-fKJVEuXVy/21RZfJ2UodPqv90eX6HtP+onYK18JuU7g=' 'sha256-BGWN4NdkwC1Tp8ltrXFQgxME972HgkpXw8aSERa+p20=' 'sha256-/dH9X/YqyfSbPVwPjFmamKiOm2welZqTl05IxK6EWQM=' 'sha256-y9HJuN7baE1F3ps95RV3BpwQld3tFo6+zt8Uxcx6mlY=' 'sha256-hYXuogieBCrgBCiFHFH6r5GWq2Xa3BRqvatSbQjL9sE=' 'sha256-w0ltIXeYVXZhLy/MwRi4PkqGYlKVQPtqnqei8tpy17g=' 'sha256-ga/Pn9OgfXLNRpZmIKnerBNfIKQvYk5McQhro9JWajg=' 'sha256-bOAnh63uiTgajgnhXPLww1ksIcKNKM2V0XWAnAqoXwY=' 'sha256-A3xjl9e9QQonC9GJLZ/u8YAzFt0N4OBh8RK3gg0XZIw=' 'sha256-NKHigKylmeXCjLCqKAvh7J/slSxiBWtuRPtF6bqF2Ts='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; connect-src https://docs.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdnjs.cloudflare.com 'sha256-fKJVEuXVy/21RZfJ2UodPqv90eX6HtP+onYK18JuU7g=' 'sha256-BGWN4NdkwC1Tp8ltrXFQgxME972HgkpXw8aSERa+p20=' 'sha256-1oFjDyFFsvdRJji2O6NbSA4M87cuYqQo+6FkwVAqwhY=' 'sha256-iqMPMAKhyxaPuxBQMuZF/9XZlWakedw96WQHy6IgTxs=' 'sha256-aVAUjjUnvIkpBrqqgtCKs/driucIN5F5nQ/ZgGTmNeg=' 'sha256-w0ltIXeYVXZhLy/MwRi4PkqGYlKVQPtqnqei8tpy17g=' 'sha256-ga/Pn9OgfXLNRpZmIKnerBNfIKQvYk5McQhro9JWajg=' 'sha256-tEG0e8Lv8qcukd6He2lGVdInhnhV6m7Ug4Q6mwNuZG4=' 'sha256-A3xjl9e9QQonC9GJLZ/u8YAzFt0N4OBh8RK3gg0XZIw=' 'sha256-cfSSJgtbrpPI+9jpdwvfVKlz1XWvMDNS987XocnNVwE='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; connect-src https://docs.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <script>
 // No permite que el tablero se muestre dentro de otro sitio (marco o iframe).
@@ -265,6 +265,9 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
 .g-node{position:relative;border-radius:50%;width:12px;height:12px;background:var(--g-done)}
 .g-step.now .g-node{width:20px;height:20px;background:var(--g-now);box-shadow:0 0 0 3px var(--color-bg)}
 .g-step.todo .g-node{width:10px;height:10px;background:var(--color-bg);border:2px solid var(--color-border-line)}
+.g-step.na .g-node,.g-sw[data-sw="na"]{width:16px;height:16px;background:var(--color-bg) !important;border:2px dashed var(--color-fg-muted);box-sizing:border-box}
+.g-sw[data-sw="na"]{width:11px;height:11px}
+.g-sw[data-sw="na"]{border-radius:50%;border-width:1.5px}
 .g-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .g-bar{display:block;height:6px;width:90px;margin-top:4px;background:var(--color-border-line);border-radius:3px;overflow:hidden}
 .g-bar i{display:block;height:100%}
@@ -503,13 +506,13 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
 
   <!-- ===================== PLANEACIÓN ===================== -->
   <section id="planeacion" class="g-sec" role="tabpanel" aria-label="Planeación" hidden>
-    <p class="g-lede" id="p-resumen"><b class="dash-skeleton" data-draw="kpi" data-source="kpi_plan" data-field="en_publicacion" data-row="0" data-fmt="int">—</b> de <b class="dash-skeleton" data-draw="kpi" data-source="kpi_plan" data-field="inst_total" data-row="0" data-fmt="int">—</b> instrumentos de planeación urbana están en proceso de publicación; el más avanzado es el <b class="dash-skeleton" data-draw="p_lider" data-source="instrumentos">—</b>, en la etapa «<span class="dash-skeleton" data-draw="p_lider_etapa" data-source="instrumentos">—</span>». <b class="dash-skeleton" data-draw="kpi" data-source="kpi_plan" data-field="detenidos" data-row="0" data-fmt="int" data-alert="1">—</b> están detenidos y <b class="dash-skeleton" data-draw="kpi" data-source="kpi_plan" data-field="requiere_gestion" data-row="0" data-fmt="int">—</b> necesita gestión con las autoridades locales para avanzar.</p>
+    <p class="g-lede" id="p-resumen"><b class="dash-skeleton" data-draw="kpi" data-source="kpi_plan" data-field="en_publicacion" data-row="0" data-fmt="int">—</b> de <b class="dash-skeleton" data-draw="kpi" data-source="kpi_plan" data-field="inst_total" data-row="0" data-fmt="int">—</b> instrumentos de planeación urbana están en proceso de publicación y <b class="dash-skeleton" data-draw="kpi" data-source="kpi_plan" data-field="publicados" data-row="0" data-fmt="int">—</b> ya <span data-draw="plural" data-source="kpi_plan" data-field="publicados" data-sing="fue publicado" data-plur="fueron publicados">fueron publicados</span>; de los que siguen en proceso, el más avanzado es el <b class="dash-skeleton" data-draw="p_lider" data-source="instrumentos">—</b>, en la etapa «<span class="dash-skeleton" data-draw="p_lider_etapa" data-source="instrumentos">—</span>». <b class="dash-skeleton" data-draw="kpi" data-source="kpi_plan" data-field="detenidos" data-row="0" data-fmt="int" data-alert="1">—</b> <span data-draw="plural" data-source="kpi_plan" data-field="detenidos" data-sing="está detenido" data-plur="están detenidos">están detenidos</span> y <b class="dash-skeleton" data-draw="kpi" data-source="kpi_plan" data-field="requiere_gestion" data-row="0" data-fmt="int">—</b> <span data-draw="plural" data-source="kpi_plan" data-field="requiere_gestion" data-sing="necesita" data-plur="necesitan">necesitan</span> gestión con las autoridades locales para avanzar.</p>
 
     <p class="g-callout" id="p-corte">Última actualización: <b class="dash-skeleton" data-draw="ultima_act">—</b></p>
 
     <div class="g-kpis" id="p-indicadores">
       <div class="g-card" id="k-publicacion"><p class="g-k-lab">Instrumentos en publicación</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_plan" data-field="en_publicacion" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub">En ruta de oficialización</p></div>
-      <div class="g-card" id="k-programados"><p class="g-k-lab">Instrumentos programados</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_plan" data-field="programados" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub">Sin iniciar elaboración</p></div>
+      <div class="g-card" id="k-publicados"><p class="g-k-lab">Instrumentos publicados</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_plan" data-field="publicados" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub">Ya publicados en el Periódico Oficial</p></div>
       <div class="g-card" id="k-detenidos"><p class="g-k-lab">Detenidos</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_plan" data-field="detenidos" data-row="0" data-fmt="int" data-alert="1">—</span></p><p class="g-k-sub">Por contratación o trámites previos</p></div>
       <div class="g-card" id="k-est-concluidos"><p class="g-k-lab">Estudios técnicos concluidos</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_plan" data-field="est_concluidos" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub">de <span data-draw="kpi" data-source="kpi_plan" data-field="est_total" data-row="0" data-fmt="int">—</span> estudios registrados</p></div>
       <div class="g-card" id="k-est-ejecucion"><p class="g-k-lab">Estudios en ejecución</p><p class="g-k-val"><span class="dash-skeleton" data-draw="kpi" data-source="kpi_plan" data-field="est_ejecucion" data-row="0" data-fmt="int">—</span></p><p class="g-k-sub">Avance promedio <span data-draw="kpi" data-source="kpi_plan" data-field="avance_ejecucion" data-row="0" data-fmt="pct">—</span></p></div>
@@ -523,6 +526,7 @@ body{font-family:"Noto Sans GPGP","Noto Sans","Segoe UI",Arial,sans-serif;font-s
         <li><span class="g-dot" data-sw="Avanza"></span> Etapa actual, avanza</li>
         <li><span class="g-dot" data-sw="Requiere gestión"></span> Etapa actual, requiere gestión</li>
         <li><span class="g-dot" data-sw="Detenido"></span> Etapa actual, detenido</li>
+        <li><span class="g-sw" data-sw="na"></span>No aplica a este instrumento</li>
       </ul>
       <p class="g-note g-solo-movil">Cada fila muestra las 7 etapas de izquierda a derecha: Elaboración, Consulta pública, Consejo de DU, Cabildo, Dictamen estatal, Periódico Oficial y Registro de la Propiedad.</p>
       <div class="g-scroll g-free">
@@ -635,7 +639,7 @@ window.G = (() => {
   G.abierta = (r) => !G.CERRADOS.includes(r.estatus);
   G.grupo = (r) => r.estatus === 'Concluida' ? 'Concluida' : r.estatus === 'En espera de respuesta' ? 'En espera de respuesta' : (r.estatus === 'Suspendida' || /^cancelad/i.test(r.estatus)) ? 'Suspendida' : r.estatus === 'Sin estatus' ? 'Sin estatus' : 'En proceso';
   G.statusColor = (s) => ({'Concluida': 'var(--g-verde)', 'En proceso': 'var(--g-dorado)', 'En espera de respuesta': 'var(--g-arena)', 'Sin estatus': 'var(--g-gris)', 'Suspendida': 'var(--g-guinda)'}[s] || (/^cancelad/i.test(s || '') ? 'var(--g-guinda)' : s ? 'var(--g-dorado)' : 'var(--g-gris)'));
-  G.semColor = (s) => ({'Avanza': 'var(--g-verde)', 'Requiere gestión': 'var(--g-dorado)', 'Detenido': 'var(--g-rojo)'}[s] || 'var(--g-gris)');
+  G.semColor = (s) => ({'Avanza': 'var(--g-verde)', 'Requiere gestión': 'var(--g-dorado)', 'Detenido': 'var(--g-rojo)', 'Concluido': 'var(--g-guinda-osc)'}[s] || 'var(--g-gris)');
   G.td = (tr, text, cls) => { const td = tr.insertCell(); if (cls) td.className = cls; td.textContent = (text === null || text === undefined || text === '') ? '—' : String(text); return td; };
   G.msgRow = (tb, cols, text) => { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = cols; td.className = 'g-note'; td.textContent = text; };
   G.statusMsg = (st) => st === 'loading' ? 'Cargando…' : st === 'error' ? 'No se pudo cargar esta parte del tablero.' : 'Sin datos.';
@@ -863,6 +867,7 @@ dash.calc('kpi_plan', {
       inst_total: instrumentos.length,
       en_publicacion: instrumentos.filter((r) => r.grupo === 'En proceso de publicación').length,
       programados: instrumentos.filter((r) => r.grupo === 'Programado').length,
+      publicados: instrumentos.filter((r) => r.grupo === 'Concluido' || +r.etapa_actual >= 8).length,
       avanza: instrumentos.filter((r) => r.semaforo === 'Avanza').length,
       requiere_gestion: instrumentos.filter((r) => r.semaforo === 'Requiere gestión').length,
       detenidos: instrumentos.filter((r) => r.semaforo === 'Detenido').length,
@@ -888,11 +893,23 @@ dash.draw('kpi', (el) => {
   if (el.dataset.alert) el.classList.toggle('g-bad', +v > 0);
 });
 
+G.lider = (rows) => {
+  const vivos = rows.filter((r) => r.grupo !== 'Concluido' && +r.etapa_actual < 8);
+  return (vivos.length ? vivos : rows).slice().sort((a, b) => (+b.etapa_actual) - (+a.etapa_actual))[0];
+};
+
+// Concordancia de número: escribe data-sing o data-plur según la cifra
+dash.draw('plural', (el) => {
+  const g = dash.data(el.dataset.source);
+  const v = g.status === 'ok' && g.data.length ? +g.data[0][el.dataset.field] : 2;
+  el.textContent = v === 1 ? el.dataset.sing : el.dataset.plur;
+});
+
 dash.draw('p_lider', (el) => {
   const g = dash.data('instrumentos');
   el.classList.toggle('dash-skeleton', g.status === 'loading');
   if (g.status !== 'ok' || !g.data.length) { el.textContent = '—'; return; }
-  const top = g.data.slice().sort((a, b) => (+b.etapa_actual) - (+a.etapa_actual))[0];
+  const top = G.lider(g.data);
   el.textContent = `${top.instrumento} (${top.cip})`;
 });
 
@@ -900,7 +917,7 @@ dash.draw('p_lider_etapa', (el) => {
   const g = dash.data('instrumentos');
   el.classList.toggle('dash-skeleton', g.status === 'loading');
   if (g.status !== 'ok' || !g.data.length) { el.textContent = '—'; return; }
-  const top = g.data.slice().sort((a, b) => (+b.etapa_actual) - (+a.etapa_actual))[0];
+  const top = G.lider(g.data);
   el.textContent = top.etapa_nombre || '—';
 });
 
@@ -980,7 +997,8 @@ document.querySelectorAll('#g-limpiar').forEach((b) => b.addEventListener('click
 dash.onData(() => {
   document.querySelectorAll('.g-sw[data-sw], .g-dot[data-sw]').forEach((sw) => {
     const k = sw.dataset.sw;
-    sw.style.background = k === 'done' ? 'var(--g-guinda-osc)' : (['Avanza', 'Requiere gestión', 'Detenido'].includes(k) ? G.semColor(k) : G.statusColor(k));
+    if (k === 'na') return;
+    sw.style.background = k === 'done' ? 'var(--g-guinda-osc)' : (['Avanza', 'Requiere gestión', 'Detenido', 'Concluido'].includes(k) ? G.semColor(k) : G.statusColor(k));
   });
 });
 </script>
@@ -1182,12 +1200,14 @@ dash.draw('tb_pipe', (tb) => {
     for (let i = 1; i <= 7; i++) {
       const td = tr.insertCell(); td.className = 'g-st';
       const st = i < e ? 'done' : i === e ? 'now' : 'todo';
+      const na = (r.no_aplica || []).includes(i) && st !== 'now';
       const d = document.createElement('div');
-      d.className = 'g-step ' + st + (i === 1 ? ' first' : '') + (i === 7 ? ' last' : '');
+      d.className = 'g-step ' + st + (na ? ' na' : '') + (i === 1 ? ' first' : '') + (i === 7 ? ' last' : '');
+      if (na) d.title = 'No aplica a este instrumento';
       if (st === 'now') d.style.setProperty('--g-now', G.semColor(r.semaforo));
       const n = document.createElement('span'); n.className = 'g-node';
       const sr = document.createElement('span'); sr.className = 'g-sr';
-      sr.textContent = st === 'done' ? 'Concluida' : st === 'now' ? 'Etapa actual' : 'Pendiente';
+      sr.textContent = na ? 'No aplica' : st === 'done' ? 'Concluida' : st === 'now' ? 'Etapa actual' : 'Pendiente';
       d.append(n, sr); td.append(d);
     }
     G.pill(tr.insertCell(), r.semaforo, G.semColor(r.semaforo));
@@ -1314,12 +1334,12 @@ dash.draw('tb_est', (tb) => {
     return r.data;
   }
   // Etapas de oficialización: acepta "4", "4. Cabildo" o el nombre completo
-  const ETAPAS = ['Elaboración', 'Consulta pública', 'Sesión del Consejo de Desarrollo Urbano del Municipio', 'Sesión de Cabildo del Ayuntamiento', 'Dictamen Técnico del Estado', 'Publicación en el Periódico Oficial Estatal', 'Inscripción en el Registro de la Propiedad'];
+  const ETAPAS = ['Elaboración', 'Consulta pública', 'Sesión del Consejo de Desarrollo Urbano del Municipio', 'Sesión de Cabildo del Ayuntamiento', 'Dictamen Técnico del Estado', 'Publicación en el Periódico Oficial Estatal', 'Inscripción en el Registro de la Propiedad', 'Concluido'];
   const etapaNum = (v) => {
     const s = txt(v); if (!s) return null;
-    const m = s.match(/^\s*([1-7])\b/); if (m) return +m[1];
+    const m = s.match(/^\s*([1-8])\b/); if (m) return +m[1];
     const low = s.toLowerCase();
-    const claves = [['elabor', 1], ['consulta', 2], ['consejo', 3], ['cabildo', 4], ['dictamen', 5], ['periódico', 6], ['periodico', 6], ['publicaci', 6], ['registro', 7], ['inscrip', 7]];
+    const claves = [['elabor', 1], ['consulta', 2], ['consejo', 3], ['cabildo', 4], ['dictamen', 5], ['periódico', 6], ['periodico', 6], ['publicaci', 6], ['registro', 7], ['inscrip', 7], ['concluido', 8]];
     const k = claves.find(([c]) => low.includes(c));
     return k ? k[1] : null;
   };
@@ -1426,7 +1446,8 @@ dash.draw('tb_est', (tb) => {
           id: folio, cip: txt(r['CIP']), municipio: txt(r['Municipio']), instrumento: txt(r['Nombre']), grupo: txt(r['Estado']),
           etapa_actual: nEtapa ?? 0, etapa_nombre: txt(r['Nombre de la etapa']) || (nEtapa ? ETAPAS[nEtapa - 1] : null), semaforo: txt(r['Semáforo']),
           situacion: txt(r['Situación']), proxima_accion: txt(r['Siguientes pasos']), monto_referencia: numero(r['Monto de referencia']),
-          fecha_corte: fecha(r['Fecha de actualización']) || fecha(r['Fecha de corte']), responsable: txt(r['Responsable'])
+          fecha_corte: fecha(r['Fecha de actualización']) || fecha(r['Fecha de corte']), responsable: txt(r['Responsable']),
+          no_aplica: (txt(r['Etapas que no aplican']) || '').split(/[^0-9]+/).map(Number).filter((n) => n >= 1 && n <= 7)
         });
       }
     });
